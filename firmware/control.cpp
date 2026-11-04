@@ -50,10 +50,15 @@ void Controller::reset()
 void Controller::position(const State& st, Vec3 sp, float dt)
 {
     // world-frame acceleration demand, with velocity damping
-    // Velocity damping chosen for a damping ratio near 0.7:
-    // wn = sqrt(kp), zeta = kv / (2 wn).  1.6/(2*1.14)=0.70, 3.2/(2*2.24)=0.71
-    const float ax = pos_x_.step(sp.x - st.pos.x, dt) - 1.6f*st.vel.x;
-    const float ay = pos_y_.step(sp.y - st.pos.y, dt) - 1.6f*st.vel.y;
+    // Velocity damping set by MEASUREMENT, not by the second-order formula.
+    // kv = 1.6 is what zeta = kv/(2*sqrt(kp)) = 0.70 predicts, but a swept
+    // frequency response showed a +4.5 dB resonant peak at 0.25 Hz - a real
+    // damping ratio of 0.30, because the attitude and rate loops below this
+    // one contribute phase lag the single-loop formula does not know about.
+    // kv = 2.4 flattens the peak to -0.1 dB and improves position tracking
+    // from 30 mm to 23 mm. See docs/RESULTS.md Part 6 and sim/bode.py.
+    const float ax = pos_x_.step(sp.x - st.pos.x, dt) - 2.4f*st.vel.x;
+    const float ay = pos_y_.step(sp.y - st.pos.y, dt) - 2.4f*st.vel.y;
     const float az = pos_z_.step(sp.z - st.pos.z, dt) - 3.2f*st.vel.z;
 
     // Underactuation made explicit: the only way to get horizontal force is

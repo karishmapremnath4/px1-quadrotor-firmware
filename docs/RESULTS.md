@@ -721,3 +721,89 @@ anything attempted so far, and it is the one the measurements point at.
 Default is unchanged: **raw measurements, fast loop**, which remains the best
 measured behaviour. The Kalman filter ships as mode 2 and is disabled, with
 `kf.hpp` documenting what it costs and when it would pay.
+
+---
+
+# Part 6 - Measuring the loop instead of assuming it
+
+Part 5 concluded that the controller and estimator cannot be tuned
+independently, and that loop bandwidth is a budget the estimator's lag spends.
+Rather than pick a bandwidth from theory, the loop was measured: a sinusoidal
+position setpoint swept from 0.05 to 1.4 Hz, with the amplitude ratio and phase
+of the response extracted by correlation (`sim/bode.py`).
+
+## The design was not what the formula said
+
+| | |
+|---|---|
+| -3 dB bandwidth | 0.42 Hz (2.67 rad/s) |
+| **Resonant peak** | **+4.5 dB at 0.25 Hz** |
+| Implied damping ratio | **0.30** |
+| Phase margin at bandwidth | 28 deg |
+| Extra delay that consumes it | 184 ms |
+
+The velocity damping had been set to `kv = 1.6` because
+`zeta = kv / (2 sqrt(kp))` gives 0.70. The measured response says 0.30.
+
+The formula treats the position loop as an isolated second-order system. It is
+not: the attitude loop at 250 Hz and the rate loop at 1 kHz sit underneath it
+and contribute phase lag that the single-loop expression knows nothing about.
+Roughly 0.4 of the intended damping was being lost to the cascade.
+
+And 184 ms of remaining delay budget against GPS's 150 ms of transport delay,
+before any filter adds its own, is precisely why GPS has failed every test in
+Parts 3 through 5. The number that explains four parts of this document was
+sitting one frequency sweep away.
+
+## Correcting it
+
+Sweeping `kv` and measuring rather than computing:
+
+| kv | peak | implied zeta | VIO (raw) |
+|---|---|---|---|
+| **1.6** | **+4.5 dB** | **0.30** | 30 mm |
+| 2.4 | -0.1 dB | 0.71 | **23 mm** |
+| 3.2 | -0.7 dB | 0.71 | 23 mm |
+| 4.0 | -1.4 dB | 0.71 | 24 mm |
+
+`kv = 2.4` is where the peak flattens. Beyond that the response only gets
+slower without tracking better.
+
+## Result, with regressions checked
+
+| | before (kv 1.6) | after (kv 2.4) |
+|---|---|---|
+| Hover hold | +-1.85 mm | **+-0.61 mm** |
+| Hover drift | 4.2 mm | 4.3 mm |
+| VIO tracking | 30 mm | **23 mm** |
+| Optical flow tracking | 83 mm | **38 mm** |
+| Wind rejection | 2.0 N (26% of weight) | 2.0 N, unchanged |
+| Roll impulse recovery | 30 rad/s | 30 rad/s, unchanged |
+| GPS | CRASH | CRASH |
+
+Three times better altitude hold and better than twice the tracking accuracy on
+optical flow, from one gain, found by measuring a thing that had been assumed
+since Part 1.
+
+## GPS is still unflyable
+
+Removing the resonance did not buy enough delay budget to cover 150 ms of
+transport lag. Across Parts 3 to 6 the following have been tried and measured:
+raw measurements, a fixed-gain complementary filter, the same with an
+accelerometer-bias state, smoothed correction injection, forward
+re-propagation of history, a covariance-weighted Kalman filter with innovation
+gating, a slowed position loop, and now a correctly damped one. **None of them
+make GPS flyable.**
+
+That is stated as a limitation, not hidden. What the evidence now supports is
+that a 10 Hz, 150 ms-delayed position source needs the controller designed
+around it from the start - the loop bandwidth chosen for that delay before any
+gains are picked - rather than a filter retrofitted to a loop that was tuned
+against perfect feedback.
+
+## Method note
+
+`sim/bode.py` is the most reusable thing produced in this part. It measures
+what the loop actually does instead of what its gains imply, and it took one
+sweep to find a 0.4 error in a damping ratio that four parts of debugging had
+worked around without identifying.
