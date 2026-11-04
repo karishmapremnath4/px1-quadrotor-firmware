@@ -104,6 +104,14 @@ public:
     void attitude (const State& st, float yaw_sp, float dt); // 250 Hz
     Mixer::Result rate(const State& st, float dt);        // 1000 Hz
     float collective() const { return thrust_sp_; }
+
+    // Test hook: drive the attitude loop directly, bypassing the position
+    // loop, so the inner loops can be swept independently. Not used in flight.
+    void overrideTilt(float roll, float pitch) {
+        tilt_override_ = true; tilt_r_ = roll; tilt_p_ = pitch;
+    }
+    void clearOverride() { tilt_override_ = false; }
+    bool tiltOverridden() const { return tilt_override_; }
     Vec3  tiltSetpoint() const { return {tilt_r_, tilt_p_, 0}; }
 
 private:
@@ -112,6 +120,7 @@ private:
     Pid  pos_x_,  pos_y_,  pos_z_;
     Vec3  rate_sp_{};
     float tilt_r_{}, tilt_p_{}, thrust_sp_{kMass * kG};
+    bool  tilt_override_{false};
     static constexpr float kTiltMax = 0.40f;   // ~23 deg
 };
 
@@ -149,6 +158,7 @@ public:
     const Output& tick(const SensorFrame& s);
     const State&  state() const { return st_; }
     const Controller& controller() const { return ctl_; }   // instrumentation only
+    Controller& controllerMut() { return ctl_; }            // test hooks only
     const PosEstimator& estimator() const { return est_; }  // instrumentation only
     const Kf3& kf() const { return kf_; }                   // instrumentation only
 

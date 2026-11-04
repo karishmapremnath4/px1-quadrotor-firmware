@@ -807,3 +807,87 @@ against perfect feedback.
 what the loop actually does instead of what its gains imply, and it took one
 sweep to find a 0.4 error in a damping ratio that four parts of debugging had
 worked around without identifying.
+
+---
+
+# Part 7 - The attitude estimate is half the truth during manoeuvres
+
+Part 6's sweep was applied to the loops underneath, using a test hook that
+drives the attitude loop directly and bypasses the position loop
+(`px1_override_tilt`, never used in flight).
+
+## What the sweep found
+
+Commanded pitch against what the vehicle actually does, and against what the
+firmware believes it is doing:
+
+| f | true gain | estimated gain | **estimated / true** |
+|---|---|---|---|
+| 0.2 Hz | 1.529 | 0.770 | **0.503** |
+| 0.4 Hz | 0.993 | 0.767 | 0.773 |
+| 0.7 Hz | 0.839 | 0.739 | 0.880 |
+| 1.0 Hz | 0.749 | 0.696 | 0.929 |
+| 2.2 Hz | 0.464 | 0.458 | 0.989 |
+| 3.0 Hz | 0.323 | 0.325 | 1.004 |
+
+At 0.2 Hz the aircraft pitches to **1.53x** the commanded angle while the
+firmware reports **0.77x**. The estimate is **half the true value**.
+
+The error disappears at high frequency and is worst at low frequency. That is
+the signature of **accelerometer coupling**: when a quadrotor tilts it
+accelerates horizontally, the accelerometer's apparent gravity tilts with that
+acceleration, and the Mahony filter concludes the vehicle is more level than
+it is. The slower the manoeuvre, the longer the acceleration persists and the
+larger the error.
+
+## The magnitude gate cannot catch this
+
+The filter gates its accelerometer correction on `|a|` between 6.0 and
+13.5 m/s^2. In steady tilted flight the specific force **magnitude** stays
+near g - it is the **direction** that is wrong. Gating on magnitude is
+structurally the wrong test for this failure, and no threshold fixes it.
+
+## And no gain fixes it either
+
+| kKpAcc | est/true @0.2 Hz | hover drift | yaw error |
+|---|---|---|---|
+| **2.00** (shipping) | 0.503 | **9.2 mm** | **1.00 deg** |
+| 1.00 | 0.736 | 42.7 mm | 2.53 deg |
+| 0.50 | 0.825 | 299 mm | 6.99 deg |
+| 0.20 | crashed | 2,141 mm | 18.24 deg |
+| 0.05 | crashed | 32,332 mm | 35.33 deg |
+
+Trusting the accelerometer less recovers the manoeuvre accuracy and destroys
+hover and heading, because the gyro alone drifts. This is the fundamental
+complementary-filter trade, and both ends of it are unusable. The shipping
+value is the right choice among bad options.
+
+## What this explains
+
+A systematically under-reported attitude feeds the position loop, which
+commands tilt based on an angle that is wrong by up to 2x during exactly the
+slow manoeuvres position control produces. It is very likely a contributor to
+the GPS instability of Parts 3 to 6, and it was invisible to every test run so
+far because every one of them compared the estimate against the *measurement*
+rather than against the truth.
+
+## The correct fix, not implemented
+
+Acceleration compensation. The accelerometer measures specific force
+`f = R'(a - g)`. Using it as a gravity reference assumes `a = 0`, which is
+false whenever the vehicle is translating. Subtracting an independent estimate
+of `a` before the correction removes the coupling at source, which is what the
+magnitude gate is a poor proxy for.
+
+The independent estimate has to come from somewhere other than the thrust
+command, which is circular. A position/velocity filter would supply it - and
+Parts 4 and 5 are the record of that not yet working.
+
+## Method note, against myself
+
+The first run of the `kKpAcc` sweep returned five identical rows. The constant
+lives in `px1.hpp`, not `ahrs.cpp`, so the string substitution matched nothing
+and every build was the same binary. The sweep reported a clean "no effect"
+result that was entirely an artefact. The fix was to assert that the
+replacement actually changed the file - the same class of silent no-op that
+has now appeared twice in this project.

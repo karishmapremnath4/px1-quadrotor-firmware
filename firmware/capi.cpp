@@ -24,6 +24,9 @@ void px1_reset(void)
 
 void px1_arm(void)                                     { g_fc.arm(); }
 void px1_set_estimator(int mode)                       { g_fc.setEstimator(mode); }
+// test hooks for inner-loop frequency sweeps; never used in flight
+void px1_override_tilt(float roll, float pitch) { g_fc.controllerMut().overrideTilt(roll, pitch); }
+void px1_clear_override(void)                   { g_fc.controllerMut().clearOverride(); }
 void px1_land(void)                                    { g_fc.land(); }
 void px1_waypoint(float x, float y, float z, float yaw){ g_fc.setWaypoint(x, y, z, yaw); }
 

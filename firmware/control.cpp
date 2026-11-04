@@ -49,6 +49,15 @@ void Controller::reset()
 
 void Controller::position(const State& st, Vec3 sp, float dt)
 {
+    if (tilt_override_) {                 // inner-loop sweep: hold altitude only
+        float ct = std::cos(st.rpy.x) * std::cos(st.rpy.y);
+        if (ct < 0.5f) ct = 0.5f;
+        const float az = pos_z_.step(sp.z - st.pos.z, dt) - 3.2f*st.vel.z;
+        thrust_sp_ = kMass * (kG + az) / ct;
+        if (thrust_sp_ < 0.0f)               thrust_sp_ = 0.0f;
+        if (thrust_sp_ > kRotors*kThrustMax) thrust_sp_ = kRotors*kThrustMax;
+        return;
+    }
     // world-frame acceleration demand, with velocity damping
     // Velocity damping set by MEASUREMENT, not by the second-order formula.
     // kv = 1.6 is what zeta = kv/(2*sqrt(kp)) = 0.70 predicts, but a swept
