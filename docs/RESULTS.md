@@ -616,3 +616,108 @@ The estimator is **disabled by default** and the firmware ships the raw path,
 which remains the best measured behaviour: VIO 30 mm, optical flow 83 mm, GPS
 unflyable. GPS without a translational estimator is an open limitation, stated
 rather than hidden.
+
+---
+
+# Part 5 - A Kalman filter, and what it revealed about the controller
+
+Part 4 concluded that the answer was a filter carrying a covariance, so it
+could weigh a measurement against its own confidence instead of applying a
+fixed gain. That was built.
+
+## The filter
+
+`firmware/kf.hpp` / `kf.cpp`, 188 lines. With a constant-acceleration process
+model and no cross-axis terms, a 6-state filter **decouples exactly into three
+independent 2-state filters**, so this runs 2x2 maths three times instead of
+6x6 once - roughly thirty multiply-accumulates per axis per tick rather than
+several hundred. That is the difference between affordable and not at 1 kHz on
+a Cortex-M4.
+
+Process noise is measured rather than guessed: 20 mm/s^2 of accelerometer bias
+plus 20 mm/s^2 of gravity leaking through the 0.12 deg attitude error from
+Part 2. Measurements are gated on normalised innovation squared, which is the
+thing the complementary filter structurally could not do.
+
+The delayed fix is handled by computing the innovation against the historical
+state and **inflating the measurement noise by how far the vehicle could have
+moved during the lag** - the extra uncertainty that delay actually introduces -
+rather than correcting the past and re-propagating a covariance history.
+
+## It is exact when the sensor is perfect, and fails when it is not
+
+| Source | raw | complementary | **Kalman** | KF rejections |
+|---|---|---|---|---|
+| perfect | 17 mm | CRASHED | **17 mm** | 0 |
+| VIO | 30 mm | CRASHED | CRASHED | 825 |
+| optical flow | 83 mm | CRASHED | CRASHED | 378 |
+| GPS | CRASHED | CRASHED | CRASHED | 62 |
+
+The rejection counts diagnose it: 825 rejections out of ~4,500 fixes is a gate
+death-spiral. The filter becomes over-confident, real measurements look like
+outliers, it coasts, drift grows, the next innovation looks worse still.
+
+Sweeping the two Kalman knobs showed the spiral is not the root cause either:
+
+| sigma_a | gate | VIO | optical flow | GPS |
+|---|---|---|---|---|
+| 0.06 | 25 | CRASH (825 rej) | CRASH (378) | CRASH (62) |
+| 0.50 | 100 | CRASH (165) | CRASH (0) | CRASH (0) |
+| 0.50 | none | CRASH (0) | CRASH (0) | CRASH (0) |
+| 1.00 | none | 135 mm (0) | CRASH (0) | CRASH (0) |
+
+**With no gate and large process noise the filter still fails** - and a Kalman
+filter with very large process noise is approximately a passthrough, which is
+why the last row works at all. Smoothing is what breaks it.
+
+## The actual constraint
+
+Every filter tried - fixed-gain, bias-augmented, smoothed, covariance-weighted -
+adds phase lag. Part 3 already measured that this loop is extraordinarily
+delay-sensitive: 150 ms of transport delay costs ten metres. The position loop
+was tuned to a damping ratio near 0.7 at about 1.1 rad/s **against perfect,
+zero-lag feedback**, which left it no phase margin for an estimator.
+
+Slowing the loop and re-running with the Kalman filter on:
+
+| kp | kv | VIO | optical flow | GPS |
+|---|---|---|---|---|
+| 1.3 | 1.6 | CRASH | CRASH | CRASH |
+| 0.8 | 1.6 | CRASH | CRASH | CRASH |
+| 0.5 | 1.6 | 99 mm | CRASH | CRASH |
+| **0.5** | **2.2** | **41 mm** | CRASH | CRASH |
+| 0.3 | 2.2 | 53 mm | 11,999 mm | CRASH |
+| 0.3 | 3.0 | 64 mm | 278 mm | CRASH |
+
+**The estimator was never the problem.** Reducing the position gain from 1.3 to
+0.5 turns every Kalman result from CRASH into a number, with no change to the
+filter at all.
+
+## The trade, stated plainly
+
+- A **fast loop with raw measurements** is best where the sensor is fast and
+  current: VIO 30 mm, optical flow 83 mm.
+- A **slow loop with a Kalman filter** is stable but worse on those same
+  sensors: VIO 41 mm.
+- **GPS is still unflyable** under every combination tested.
+
+So the filter is not free, and on good sensors it costs more than it earns. The
+case for it is GPS, and GPS is not yet solved.
+
+## What this means for the design
+
+The controller and the estimator cannot be tuned independently. The position
+loop's bandwidth is a *budget* that the estimator's lag spends, and this
+project tuned the loop first, with perfect feedback, and then tried to fit an
+estimator into a margin that had already been consumed.
+
+The defensible next step is to design them together: pick the sensor, compute
+the lag it imposes, choose the loop bandwidth that leaves adequate phase margin
+at that lag, and only then tune the filter. That is a different exercise from
+anything attempted so far, and it is the one the measurements point at.
+
+## Status
+
+Default is unchanged: **raw measurements, fast loop**, which remains the best
+measured behaviour. The Kalman filter ships as mode 2 and is disabled, with
+`kf.hpp` documenting what it costs and when it would pay.

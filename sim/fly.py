@@ -45,8 +45,8 @@ class Sim:
         for i in range(self.m.nsensor):
             name = mujoco.mj_id2name(self.m, mujoco.mjtObj.mjOBJ_SENSOR, i)
             self.adr[name] = (self.m.sensor_adr[i], self.m.sensor_dim[i])
-        self.inbuf  = (ctypes.c_float * 18)()
-        self.outbuf = (ctypes.c_float * 36)()
+        self.inbuf  = (ctypes.c_float * 20)()
+        self.outbuf = (ctypes.c_float * 38)()
         self.reset()
 
     def reset(self, z=0.12):
@@ -76,7 +76,9 @@ class Sim:
         else:
             self._frozen_g, self._frozen_a = g.copy(), a.copy()
         vals = [*g, *a, *mg, agl, *p, *v, 1.0 if pos_valid else 0.0,
-                (pos_sensor.lag_ms if pos_sensor is not None else 0.0)]
+                (pos_sensor.lag_ms if pos_sensor is not None else 0.0),
+                (pos_sensor.sigma_m if pos_sensor is not None else 0.0001),
+                (pos_sensor.sigma_v if pos_sensor is not None else 0.0001)]
         for i, x in enumerate(vals): self.inbuf[i] = float(x)
         return self.inbuf
 

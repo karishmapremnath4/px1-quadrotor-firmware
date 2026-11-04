@@ -9,6 +9,7 @@ void FlightController::arm()
     if (out_.faults != kFaultNone)   return;   // never arm with a latched fault
     ctl_.reset();
     est_.reset();
+    kf_.reset();
     out_.armed = true;
     out_.mode  = Mode::Takeoff;
 }
@@ -61,7 +62,21 @@ const FlightController::Output& FlightController::tick(const SensorFrame& s)
     // and must not share a branch. A 10 Hz GPS legitimately has no new fix on
     // 99.9% of ticks at 1 kHz; treating that as a loss and zeroing velocity
     // removes the damping the position loop depends on and the vehicle falls.
-    if (use_est_) {
+    if (est_mode_ == 2) {
+        kf_.predict(s.accel, st_.q, dt);
+        if (s.pos_valid) {
+            kf_.fuse(s.pos, s.vel, s.pos_lag_ms, s.pos_sigma_m, s.pos_sigma_v);
+            pos_stale_ = 0;
+        } else { ++pos_stale_; }
+        if (pos_stale_ < kPosStaleTicks && kf_.ready()) {
+            st_.pos = kf_.pos();
+            st_.vel = kf_.vel();
+            if (s.agl > 0.0f && s.agl < 50.0f) st_.pos.z = s.agl;
+        } else if (pos_stale_ >= kPosStaleTicks) {
+            if (s.agl > 0.0f && s.agl < 50.0f) st_.pos.z = s.agl;
+            st_.vel = Vec3{};
+        }
+    } else if (est_mode_ == 1) {
         est_.predict(s.accel, st_.q, dt);
         if (s.pos_valid) {
             const float gap = (pos_stale_ ? pos_stale_ : 1) * dt;

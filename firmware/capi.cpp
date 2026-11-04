@@ -23,7 +23,7 @@ void px1_reset(void)
 }
 
 void px1_arm(void)                                     { g_fc.arm(); }
-void px1_set_estimator(int on)                         { g_fc.setEstimator(on != 0); }
+void px1_set_estimator(int mode)                       { g_fc.setEstimator(mode); }
 void px1_land(void)                                    { g_fc.land(); }
 void px1_waypoint(float x, float y, float z, float yaw){ g_fc.setWaypoint(x, y, z, yaw); }
 
@@ -39,7 +39,9 @@ void px1_tick(const float* in, float* out)
     s.pos   = {in[10], in[11], in[12]};
     s.vel   = {in[13], in[14], in[15]};
     s.pos_valid = in[16] != 0.0f;
-    s.pos_lag_ms = in[17];
+    s.pos_lag_ms  = in[17];
+    s.pos_sigma_m = in[18];
+    s.pos_sigma_v = in[19];
 
     const px1::FlightController::Output& o = g_fc.tick(s);
     const px1::State& st = g_fc.state();
@@ -67,6 +69,8 @@ void px1_tick(const float* in, float* out)
     out[30] = e.lastInnovP().x; out[31] = e.lastInnovP().y;
     out[32] = e.lastInnovV().x; out[33] = e.lastInnovV().y;
     out[34] = e.lastCorrP().x;  out[35] = e.lastCorrP().y;
+    out[36] = g_fc.kf().lastNis();
+    out[37] = static_cast<float>(g_fc.kf().rejected());
 }
 
 // obstacles: n boxes of 6 floats (x0,y0,z0,x1,y1,z1), inflated by pad metres

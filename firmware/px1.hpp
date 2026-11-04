@@ -13,6 +13,7 @@
 #include <cmath>
 #include "types.hpp"
 #include "posest.hpp"
+#include "kf.hpp"
 
 namespace px1 {
 
@@ -26,6 +27,10 @@ struct SensorFrame {
     // delay; the estimator needs it to compute the innovation against the
     // right point in history.
     float pos_lag_ms{0.0f};
+    // The driver also knows its own accuracy. A filter that is told how good
+    // the measurement is can weigh it; one that is not has to guess.
+    float pos_sigma_m{0.05f};
+    float pos_sigma_v{0.05f};
 };
 
 struct State {
@@ -134,7 +139,9 @@ public:
     // tested. See docs/RESULTS.md Part 4. Kept because the structure -
     // history buffer, innovation against the measurement's own timestamp -
     // is right; only the missing bias state makes it lose.
-    void setEstimator(bool on) { use_est_ = on; }
+    // 0 = raw measurements (ships today), 1 = complementary filter
+    // (Part 4: unstable), 2 = Kalman filter with covariance.
+    void setEstimator(int mode) { est_mode_ = mode; }
     void setWaypoint(float x, float y, float z, float yaw);
     void land() { if (out_.armed) out_.mode = Mode::Land; }
     // One 1 kHz tick. Slower loops run on integer subdivisions of this tick,
@@ -143,6 +150,7 @@ public:
     const State&  state() const { return st_; }
     const Controller& controller() const { return ctl_; }   // instrumentation only
     const PosEstimator& estimator() const { return est_; }  // instrumentation only
+    const Kf3& kf() const { return kf_; }                   // instrumentation only
 
 private:
     void checkFaults(const SensorFrame& s);
@@ -160,7 +168,8 @@ private:
     State  st_{};
     Output out_{};
     PosEstimator est_{};
-    bool   use_est_{false};
+    Kf3    kf_{};
+    int    est_mode_{0};
     Controller ctl_{};
     Ahrs   ahrs_{};
     std::uint32_t tick_{}, imu_stale_{}, pos_stale_{};
