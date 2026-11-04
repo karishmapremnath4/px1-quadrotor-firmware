@@ -76,6 +76,8 @@ public:
     void update(const SensorFrame& s, float dt, State& st);
 private:
     static constexpr float kKpAcc = 2.0f, kKiAcc = 0.05f, kKpMag = 0.8f;
+    // Horizontal specific force above this is translation, not tilt.
+    static constexpr float kHorizGate = 0.20f;   // m/s^2
     static constexpr float kBiasMax = 0.10f;   // rad/s
 };
 

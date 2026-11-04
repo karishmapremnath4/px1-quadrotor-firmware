@@ -891,3 +891,46 @@ and every build was the same binary. The sweep reported a clean "no effect"
 result that was entirely an artefact. The fix was to assert that the
 replacement actually changed the file - the same class of silent no-op that
 has now appeared twice in this project.
+
+## The fix: gate on the right observable
+
+Part 7 said the magnitude gate was structurally wrong. The right observable
+follows from the airframe: **a quadrotor's thrust acts purely along body z**,
+so with no acceleration and no drag the specific force has *no horizontal body
+component at all*. Any horizontal component is translation, not tilt - and
+feeding it into a gravity-direction correction is exactly the coupling that
+halved the attitude estimate.
+
+So the accelerometer correction is now gated on `sqrt(fx^2 + fy^2)` in body
+frame rather than on `|f|`.
+
+| gate | est/true @0.2 Hz | @0.7 Hz | hover drift | yaw err | VIO | flow |
+|---|---|---|---|---|---|---|
+| none (old magnitude gate) | 0.503 | 0.880 | 9.2 mm | 1.000 deg | 23 mm | 37 mm |
+| 1.00 m/s^2 | 0.503 | 0.880 | 9.2 mm | 1.000 deg | 23 mm | 37 mm |
+| 0.35 m/s^2 | 0.576 | 0.880 | 9.2 mm | 1.000 deg | 23 mm | 37 mm |
+| **0.20 m/s^2** | **1.005** | **0.923** | **9.2 mm** | **1.000 deg** | **22 mm** | **36 mm** |
+| 0.10 m/s^2 | 1.011 | 0.946 | 9.2 mm | 1.000 deg | 23 mm | 37 mm |
+
+**The attitude error goes from 50% to 0.5%, and nothing else moves.** Unlike
+the `kKpAcc` sweep in Part 7 - where every improvement in manoeuvre accuracy
+cost hover and heading - this costs nothing, because it is not a trade between
+two sensors. It is simply declining to use a signal that never carried attitude
+information in the first place.
+
+### Regression, full suite
+
+| | before | after |
+|---|---|---|
+| Hover | 1.1968 m, +-0.61 mm, 4.3 mm drift | unchanged |
+| Roll impulse recovery | 30 rad/s | unchanged |
+| Wind rejection | 2.0 N (26% of weight) | unchanged |
+| IMU freeze detection | 21 ms | unchanged |
+| VIO tracking | 23 mm | **22 mm** |
+| Optical flow tracking | 38 mm | **36 mm** |
+| GPS | CRASH | CRASH |
+| Unit tests | 474 pass | 474 pass |
+
+GPS is unchanged, so the attitude coupling was not its cause - but a 2x error
+in the attitude fed to the position loop was worth removing regardless, and it
+was found only because Part 6's sweep method was pointed at the inner loops.

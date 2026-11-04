@@ -29,9 +29,21 @@ void Ahrs::update(const SensorFrame& s, float dt, State& st)
     // Measured gravity, trusted only when |a| is near 1 g. Under acceleration
     // an accelerometer does not point at gravity, so gating on magnitude is
     // what stops a climbing manoeuvre from tilting the estimate.
+    // Gate on the HORIZONTAL body component, not on magnitude.
+    //
+    // A quadrotor's thrust acts purely along body z, so in the absence of
+    // acceleration and drag the specific force has no horizontal body
+    // component at all. Any that appears is translation, not tilt - and using
+    // it as a gravity reference is what makes the filter under-report attitude
+    // by up to 2x during slow manoeuvres (Part 7 of docs/RESULTS.md).
+    //
+    // The old magnitude gate could not see this: in steady tilted flight |f|
+    // stays near g while its direction is wrong. Magnitude is the wrong
+    // observable; the horizontal body component is the right one.
     Vec3 e{};
     const float an = s.accel.norm();
-    if (an > 6.0f && an < 13.5f) {
+    const float horiz = std::sqrt(s.accel.x*s.accel.x + s.accel.y*s.accel.y);
+    if (an > 6.0f && an < 13.5f && horiz < kHorizGate) {
         const Vec3 a = s.accel * (1.0f / an);
         e = a.cross(v);                       // rotation error, small-angle
     }
