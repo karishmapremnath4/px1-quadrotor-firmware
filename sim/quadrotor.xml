@@ -1,0 +1,92 @@
+<!-- PX-1 quadrotor: 5-inch class, X configuration.
+     Rotor numbering follows the usual Betaflight convention looking down:
+       1 = rear-right (CCW)   2 = front-right (CW)
+       3 = rear-left  (CW)    4 = front-left  (CCW)
+     Each motor actuator applies thrust along body +z at its rotor site and
+     the matching reaction torque about body z. Sign alternates so that
+     differential thrust between the CW and CCW pairs produces yaw. -->
+<mujoco model="px1_quadrotor">
+  <compiler angle="radian" autolimits="true"/>
+  <!-- magnetic points along world +x. The firmware's AHRS defines magnetic
+       north as world +x (what a real autopilot assumes after declination
+       correction), and the position sensor reports in the same world frame.
+       MuJoCo's default field is [0,-0.5,0], which is 90 deg off that and
+       makes the yaw estimate disagree with the world frame by ~90 deg. -->
+  <option timestep="0.0005" gravity="0 0 -9.81" density="1.225" viscosity="1.8e-5"
+          magnetic="0.5 0 0"/>
+  <visual><global offwidth="1280" offheight="960"/><headlight diffuse="0.6 0.6 0.6"/></visual>
+
+  <default>
+    <geom contype="1" conaffinity="1" friction="1 0.05 0.05"/>
+    <default class="arm">
+      <geom type="capsule" size="0.006" rgba="0.15 0.15 0.17 1" mass="0.012"/>
+    </default>
+    <default class="rotor">
+      <geom type="cylinder" size="0.0635 0.002" rgba="0.2 0.5 0.9 0.35" mass="0.009"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.5 0.7 0.9" rgb2="0.95 0.97 1" width="256" height="256"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.24 0.26 0.28" rgb2="0.30 0.32 0.34" width="512" height="512"/>
+    <material name="grid" texture="grid" texrepeat="40 40" reflectance="0.05"/>
+    <material name="pad"  rgba="0.95 0.45 0.08 1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 6" dir="0 0 -1" directional="true" diffuse="0.9 0.9 0.9"/>
+    <geom name="ground" type="plane" size="25 25 0.1" material="grid"/>
+
+    <!-- landing pad / mission waypoint -->
+    <geom name="pad" type="cylinder" pos="3 2 0.004" size="0.35 0.004" material="pad"/>
+
+    <body name="frame" pos="0 0 0.12">
+      <freejoint name="root"/>
+      <!-- centre stack: battery, FC, ESC. Dominates the inertia. -->
+      <geom name="core" type="box" size="0.045 0.035 0.022" rgba="0.12 0.13 0.15 1" mass="0.520"/>
+      <geom name="batt" type="box" pos="0 0 0.026" size="0.040 0.030 0.014" rgba="0.55 0.12 0.12 1" mass="0.190"/>
+
+      <!-- arms, X layout, 0.113 m from centre to each rotor -->
+      <geom class="arm" fromto="0 0 0   0.080 -0.080 0"/>
+      <geom class="arm" fromto="0 0 0   0.080  0.080 0"/>
+      <geom class="arm" fromto="0 0 0  -0.080  0.080 0"/>
+      <geom class="arm" fromto="0 0 0  -0.080 -0.080 0"/>
+
+      <!-- rotor discs + thrust application sites -->
+      <geom class="rotor" name="d1" pos="-0.080 -0.080 0.015"/>
+      <geom class="rotor" name="d2" pos=" 0.080 -0.080 0.015"/>
+      <geom class="rotor" name="d3" pos="-0.080  0.080 0.015"/>
+      <geom class="rotor" name="d4" pos=" 0.080  0.080 0.015"/>
+      <site name="r1" pos="-0.080 -0.080 0.015" size="0.004" rgba="1 0.2 0.2 1"/>
+      <site name="r2" pos=" 0.080 -0.080 0.015" size="0.004" rgba="0.2 1 0.2 1"/>
+      <site name="r3" pos="-0.080  0.080 0.015" size="0.004" rgba="0.2 1 0.2 1"/>
+      <site name="r4" pos=" 0.080  0.080 0.015" size="0.004" rgba="1 0.2 0.2 1"/>
+
+      <!-- flight controller IMU, deliberately offset from the CoG like a real board -->
+      <site name="imu" pos="0.004 0 0.004" size="0.003" rgba="1 1 0 1"/>
+      <!-- downward rangefinder for altitude hold -->
+      <site name="lidar" pos="0 0 -0.022" zaxis="0 0 -1" size="0.003" rgba="0.9 0.9 0.2 1"/>
+      <!-- forward camera -->
+      <camera name="fpv" pos="0.05 0 0.01" xyaxes="0 -1 0  0.35 0 1" fovy="75" resolution="160 120"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <!-- gear = (fx fy fz  tx ty tz) in site frame.
+         0.0107 m is the rotor torque-to-thrust ratio for this prop class. -->
+    <motor name="m1" site="r1" gear="0 0 1  0 0 -0.0107" ctrlrange="0 8"/>
+    <motor name="m2" site="r2" gear="0 0 1  0 0  0.0107" ctrlrange="0 8"/>
+    <motor name="m3" site="r3" gear="0 0 1  0 0  0.0107" ctrlrange="0 8"/>
+    <motor name="m4" site="r4" gear="0 0 1  0 0 -0.0107" ctrlrange="0 8"/>
+  </actuator>
+
+  <sensor>
+    <gyro          name="gyro"  site="imu"/>
+    <accelerometer name="accel" site="imu"/>
+    <magnetometer  name="mag"   site="imu"/>
+    <framequat     name="quat"  objtype="site" objname="imu"/>
+    <framepos      name="pos"   objtype="site" objname="imu"/>
+    <framelinvel   name="vel"   objtype="site" objname="imu"/>
+    <rangefinder   name="agl"   site="lidar"/>
+  </sensor>
+</mujoco>

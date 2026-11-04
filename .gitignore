@@ -1,0 +1,4 @@
+*.dylib
+*.o
+__pycache__/
+results/*.gif

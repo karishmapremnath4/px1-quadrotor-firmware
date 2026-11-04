@@ -1,0 +1,618 @@
+# PX-1 - Measured Results
+
+All numbers produced by `sim/fly.py` driving `firmware/libpx1.dylib` against the
+MuJoCo model at 1 kHz. Every figure here is re-runnable.
+
+Host: Apple Silicon Mac. Target scaling factors are stated where used and are
+estimates, not measurements - no STM32F407 has executed this code.
+
+---
+
+## 1. Hover
+
+| | |
+|---|---|
+| Commanded altitude | 1.2000 m |
+| Settled altitude | **1.1989 m** (1.1 mm error) |
+| Altitude hold | **+-1.85 mm** (1 sigma, 4 s window) |
+| Horizontal drift | **4.2 mm** over 15 s |
+| Yaw estimate error vs truth | **0.00 deg** |
+
+## 2. Square mission, 2 m legs
+
+| Leg | Time to 10 cm | Settled error | Peak tilt |
+|---|---|---|---|
+| (0,0) -> (2,0) | 6.80 s | 17.5 mm | 1.8 deg |
+| (2,0) -> (2,2) | 6.83 s | 47.0 mm | 1.9 deg |
+| (2,2) -> (0,2) | 7.02 s | 58.7 mm | 2.1 deg |
+| (0,2) -> (0,0) | 7.04 s | 60.4 mm | 2.1 deg |
+
+Altitude never deviated more than 68 mm during the whole square.
+
+## 3. Execution time
+
+200,000 samples, firmware call only, ctypes overhead subtracted.
+
+| | us |
+|---|---|
+| p50 | **0.29** |
+| p99 | 0.67 |
+| p99.9 | 1.79 |
+| max | 42.04 |
+
+Against the 1000 us budget at 1 kHz, p99 is **0.07%** of the tick on this host.
+Scaled for a 168 MHz Cortex-M4 at 60x, that is ~27.5 us, **2.8% of budget**.
+
+**The control loop is not the deadline risk. The planner is.**
+
+## 4. A* node pool - a measured limit
+
+The pool is fixed at compile time; a plan that exceeds it returns
+`PoolExhausted` rather than overrunning memory.
+
+| Scenario | Nodes generated | Pool needed | RAM | p50 time |
+|---|---|---|---|---|
+| Empty 6x6 m traverse | 372 | 2048 | 32 KB | 6 us |
+| One wall with a 1 m gap | **2,235** | **4096** | 64 KB | 706 us |
+| Serpentine maze, 9 walls | **13,398** | 16384 | **256 KB** | 3,114 us |
+
+Findings:
+- A single obstacle between start and goal raises the search **6x** (372 ->
+  2,235 nodes), even though the heuristic is near perfect on open ground
+  (25 expansions for a 25-point path).
+- The original 2048-node pool returned `PoolExhausted` on a realistic map.
+  Raised to 4096 (~64 KB).
+- **The maze does not fit the target chip at all.** 256 KB exceeds the
+  STM32F407's 192 KB of RAM. Not slow - impossible. At 3.1 ms on this host,
+  ~186 ms scaled, it also misses a 100 ms replanning budget.
+
+## 5. Flying a planned route
+
+Physical wall at x=0 with a 1 m gap; planner map mirrors it inflated by 0.25 m.
+
+| | |
+|---|---|
+| Plan | 4 waypoints, 7.40 m, 424 expanded, 1,131 generated |
+| Flown | 7.78 m in 26.6 s |
+| Waypoint errors | 119.8, 119.9, 120.0 mm |
+| Wall contact | **none** |
+
+## 6. Fault injection
+
+| Fault | Detection | Outcome |
+|---|---|---|
+| IMU frozen (stuck SPI) | **21 ms** | controlled descent, touchdown 0.029 m, no mid-air cut |
+| Position fix lost | **301 ms** | controlled landing, touchdown 0.039 m, 3 mm drift |
+| 250 ms position blip | not raised | correctly ignored, flight continues |
+| Re-arm with latched fault | - | refused |
+
+## 7. Failure boundaries
+
+**Roll-rate impulse:** recovers up to **30 rad/s** (peak tilt 56.1 deg); fails at
+**32 rad/s**, where peak tilt 62.7 deg trips the 60 deg limit. The boundary sits
+exactly at the configured fault threshold.
+
+**Steady wind along +x** (weight = 7.79 N):
+
+| Force | % of weight | Before fix | After fix |
+|---|---|---|---|
+| 0.5 N | 6% | held (1.14 m drift) | held (0.34 m) |
+| 1.0 N | 13% | **lost, 4.24 m** | held (0.75 m) |
+| 2.0 N | 26% | lost, 10.31 m | **held (1.77 m)** |
+| 2.5 N | 32% | lost | lost |
+
+---
+
+## Bugs found by closing the loop
+
+Four, none of which any unit test caught, because each needed the whole loop
+running to appear.
+
+### 1. Differentiating a signal that was already measured
+The position PID carried `kd = 0.9`, computed as `(err - prev)/dt` at 50 Hz -
+a 50x multiplier on the change. Millimetre jitter became ~0.26 deg of tilt
+command. It was also redundant: the loop already subtracts measured velocity.
+**Fix:** `kd = 0` on all three position axes; velocity damping set for a
+damping ratio near 0.7.
+
+### 2. A 90 degree frame mismatch between estimator and world
+MuJoCo's default magnetic field is `[0, -0.5, 0]` (world -y). The AHRS defines
+magnetic north as world +x. The estimator was perfectly self-consistent - every
+internal check passed - but its yaw was offset ~88 deg from the frame the
+position sensor reports in. The position loop rotates its correction by that
+yaw, so every correction was applied nearly perpendicular to the error. The
+vehicle spiralled to **67 m** before tripping the tilt fault.
+
+No component was faulty. The *convention between two correct components* was
+wrong. This is the single most instructive bug in the project.
+
+**Fix:** the model now sets `magnetic="0.5 0 0"`, matching the convention a real
+autopilot assumes after declination correction.
+
+### 3. Losing the position fix crashed the aircraft silently
+`kFaultAlt` was declared in the fault enum and **never raised anywhere**. With
+no fix, the firmware held the last position, so every loop saw zero error and
+flew open loop. The vehicle sank from 1.2 m to **0.022 m - on the ground -
+still reporting mode HOVER with no faults set**.
+
+**Fix:** a staleness counter; altitude falls back to the downward rangefinder
+(still observable), velocity is zeroed rather than assumed, and `kFaultAlt`
+latches after 300 ms into a controlled landing.
+
+### 4. The acceleration limit, not the tilt limit, capped disturbance rejection
+The position loop clamped its output to 0.45 m/s^2 - only 2.6 deg of tilt. The
+23 deg tilt limit permits 4.2 m/s^2, so roughly **7x of the available control
+authority was unreachable**. The vehicle lost position in a 1.0 N wind, 13% of
+its own weight.
+
+**Fix:** output limit raised to 4.0 m/s^2. Wind rejection went from 0.5 N to
+**2.0 N**, and peak tilt now reaches 21-23 deg, confirming the tilt clamp is
+finally the binding constraint.
+
+---
+
+## Honest limitations
+
+- **No real silicon.** Every timing number is host-measured and scaled. The
+  scaling factors are estimates.
+- **Perfect sensors.** No noise, no quantisation, no bus latency, no vibration.
+  The error-budget work that motivates this project has not been done yet.
+- **Gains are reasoned, not optimally tuned.** They were set from bandwidth
+  arguments and corrected where measurement showed them wrong.
+- **One obstacle field tested in flight.** The maze was planned but never flown,
+  because it does not fit the target's RAM.
+- **Wind is a steady force, not turbulence.**
+
+## Reproducing
+
+```bash
+c++ -std=c++17 -O2 -Wall -Wextra -Werror -fno-exceptions -fno-rtti \
+    -shared -fPIC firmware/*.cpp -o firmware/libpx1.dylib
+c++ -std=c++17 -O2 -Wall -Wextra -fno-exceptions -fno-rtti \
+    tests/test_all.cpp firmware/mixer.cpp firmware/control.cpp \
+    firmware/ahrs.cpp firmware/algo.cpp -o /tmp/t && /tmp/t   # 474 checks
+python3 sim/views.py
+```
+
+---
+
+# Part 2 - Sensor realism and the error budget
+
+Everything above used perfect sensor values. This section puts a realistic IMU
+in front of the firmware: ICM-42688-class figures, each impairment switchable
+on its own so its contribution is separable.
+
+| Parameter | Value |
+|---|---|
+| Gyro resolution | 16-bit over +-2000 deg/s = **61.0 mdeg/s per LSB** |
+| Gyro noise | 0.0028 deg/s/rtHz over 500 Hz = **62.6 mdeg/s RMS** |
+| Accel resolution | 16-bit over +-16 g = **4.79 mm/s^2 per LSB** |
+| Accel noise | 70 ug/rtHz over 500 Hz = **15.3 mm/s^2 RMS** |
+| Sample jitter | +-50 us (a late SPI transfer re-reads the previous sample) |
+| Constant bias | gyro 0.5 deg/s 1-sigma, accel 20 mm/s^2 1-sigma |
+
+## Error budget
+
+Attitude estimate error vs MuJoCo ground truth, 25 s of hover after settling.
+Noise is always on, because no real part has zero noise.
+
+| Case | Attitude RMS | Attitude max | Max xy drift | Contribution |
+|---|---|---|---|---|
+| Noise only (physical floor) | 0.0060 deg | 0.015 deg | 5.5 mm | - |
+| + 16-bit quantisation | 0.0061 deg | 0.018 deg | 5.6 mm | **+0.0002 deg** |
+| + sample jitter +-50 us | 0.0095 deg | 0.025 deg | 5.6 mm | **+0.0035 deg** |
+| + constant bias | 0.2052 deg | 0.407 deg | 24.6 mm | **+0.1992 deg** |
+| All impairments together | 0.1232 deg | 0.197 deg | 24.2 mm | +0.1172 deg |
+
+### What the budget says
+
+1. **Bias dominates by roughly 50x.** Quantisation and jitter are almost free;
+   sensor bias is the entire error budget. The useful engineering effort is
+   bias estimation and temperature calibration, not resolution or filtering.
+2. **16-bit resolution is already far better than needed.** It adds 0.0002 deg.
+   A higher-resolution converter would buy nothing here.
+3. **Noise makes the bias case *better*, not worse** - 0.1232 deg with all
+   impairments against 0.2052 deg for bias alone. The stochastic dither helps
+   the Mahony bias integrator converge; a perfectly quiet biased sensor is
+   harder to correct than a noisy one.
+
+## Bug 5: the stuck-sensor detector false-positives on a healthy gyro
+
+The supervisor latched `F_IMU` on a perfectly good sensor and landed the
+aircraft **before it left the ground**.
+
+A hovering vehicle's true angular rate is far below one gyro LSB
+(61 mdeg/s at +-2000 deg/s full scale), so the quantised gyro reports
+byte-identical zero on every tick. The detector compared consecutive samples
+for equality and reached its 20-tick threshold in 19 ms, on the ground, with
+nothing wrong.
+
+This is invisible in a perfect-float simulation. It only appears once finite
+resolution is modelled - and it would have grounded a real aircraft.
+
+**Fix:** the real failure being detected is a stalled bus, which freezes *every*
+sensor on it, not just one. The detector now requires the gyro **and** the
+accelerometer to be frozen together. The accelerometer's noise floor is several
+LSB, so it cannot go equally quiet on a healthy system.
+
+| Check | Result |
+|---|---|
+| Quantised gyro, healthy sensors | **no fault**, hovers at 1.1960 m |
+| Real bus freeze (all sensors stuck) | **still caught in 21 ms**, controlled landing |
+| Unit tests | 474 checks, 0 failures |
+
+Known residual: with noise switched entirely off, the accelerometer also
+quantises to a constant and the detector still false-positives. That case is
+unphysical - no real part has zero noise - but the detector does depend on noise
+being present, which is a fragility worth stating rather than hiding.
+
+## Still not modelled
+
+- **Position and velocity are still perfect.** Only the IMU was degraded. Real
+  GPS or optical flow is far noisier and slower, and would dominate the drift
+  numbers above.
+- No vibration, no temperature drift, no scale-factor error, no axis
+  misalignment, no bus latency beyond the jitter model.
+
+---
+
+# Part 3 - Position sensing, and the limit of having no translational estimator
+
+The IMU was degraded in Part 2; position and velocity were still perfect. This
+part replaces them with realistic sources. Three impairments, each separable:
+update rate, noise, and latency (the fix describes where the vehicle *was*).
+
+| Preset | Rate | Noise | Lag |
+|---|---|---|---|
+| VIO / mocap | 100 Hz | 1 cm | 10 ms |
+| Optical flow | 50 Hz | 5 cm | 30 ms |
+| GPS | 10 Hz | 50 cm | 150 ms |
+
+IMU is realistic (noise + 16-bit + jitter + bias) in every row below.
+
+| Position source | xy RMS | xy max | z mean | State |
+|---|---|---|---|---|
+| perfect | 2.0 mm | 17 mm | 1.196 m | ok |
+| VIO | 5.1 mm | 25 mm | 1.214 m | ok |
+| Optical flow | 16.3 mm | 75 mm | 1.221 m | ok |
+| **GPS** | **593 mm** | **10.0 m** | 0.877 m | **CRASHED** |
+
+## Which GPS property actually breaks it
+
+One property at a time, everything else perfect:
+
+| Variant | xy max | State |
+|---|---|---|
+| baseline | 17 mm | ok |
+| rate only, 10 Hz | 20 mm | ok |
+| noise only, 50 cm | 284 mm | ok |
+| **lag only, 150 ms** | **9,829 mm** | ok but unusable |
+| rate + noise | 835 mm | ok |
+| rate + lag | 10,668 mm | **CRASHED** |
+| full GPS | 9,999 mm | **CRASHED** |
+
+**Latency is the whole problem.** A 100x reduction in update rate costs 3 mm.
+Half a metre of measurement noise costs 267 mm. 150 ms of latency costs ten
+metres and then the aircraft.
+
+That is a phase-margin result, not a noise result: the position loop closes at
+roughly 1.1 rad/s, and 150 ms of transport delay removes most of its phase
+margin. No amount of filtering or averaging fixes a delay.
+
+## Bug 6: "no new sample" and "sensor lost" shared one branch
+
+The Bug 3 fix zeroed velocity whenever `pos_valid` was false, which is correct
+for a genuine dropout. But a 10 Hz GPS has no new fix on 99.9% of ticks at
+1 kHz, so the same branch stripped the damping term out of the position loop
+on almost every tick and the vehicle fell out of the sky.
+
+**Fix:** three states, not two.
+- *valid* - take the measurement
+- *stale* (under the 300 ms timeout) - hold the last estimate and coast,
+  keeping altitude closed on the rangefinder
+- *lost* (past the timeout) - stop pretending to know position, zero velocity,
+  latch `kFaultAlt`, descend
+
+Verified: VIO and optical flow now fly; a true dropout is still caught at
+301 ms and lands under control.
+
+## The architectural gap this exposes
+
+The firmware has **no translational estimator**. It feeds raw position and
+velocity measurements straight into the control loops. That is fine when the
+source is fast and current - VIO and optical flow both work - and it fails
+completely on anything with transport delay.
+
+A real flight stack solves this by fusing the lagged fix with integrated
+accelerometer data, so the controller consumes an estimate propagated to *now*
+rather than a measurement from 150 ms ago. The Mahony filter here estimates
+attitude only; nothing estimates position or velocity.
+
+**This is the single clearest piece of missing work in the project, and the
+measurement above is what justifies building it.**
+
+## Harness bug worth recording
+
+The first run of this sweep reported every realistic sensor crashing. That was
+wrong, and it was my test harness: one `Imu` object was reused across four
+simulations, and its next-sample timestamp carried over from the previous run,
+so on a fresh sim it returned one frozen sample forever. The firmware then
+correctly detected a stuck IMU and landed. `Imu.reset()` and `PosSensor.reset()`
+now exist. Worth recording because the failure looked exactly like a firmware
+bug and was not one.
+
+---
+
+# Part 4 - A translational estimator that did not work, and why
+
+Part 3 showed the controller fails on GPS because of transport delay, and that
+the firmware has no translational estimator. So one was built: dead reckoning
+on the accelerometer at 1 kHz, corrected by the delayed fix.
+
+The structure is the standard one. A 300-sample ring buffer in `.bss` holds
+recent position and velocity. When a fix arrives carrying its own age, the
+innovation is computed against the state from **the measurement's own
+timestamp**, not the current state, and the correction is applied to the
+current state and carried back through the history.
+
+## It lost to doing nothing
+
+Maximum horizontal excursion, realistic IMU throughout, 30 s hover:
+
+| Position source | raw measurement | with estimator |
+|---|---|---|
+| perfect | 17 mm | 17 mm |
+| VIO | 25 mm | 23 mm |
+| optical flow | 75 mm | 111 mm |
+| GPS | CRASHED | CRASHED |
+
+Gains were first fixed per-fix, which is wrong - the same number means
+different things at 10 Hz and 100 Hz. Converting them to time constants and
+sweeping:
+
+| tauP | tauV | VIO | optical flow | GPS |
+|---|---|---|---|---|
+| 0.10 s | 0.06 s | 30 mm | 97 mm | CRASH |
+| 0.20 s | 0.12 s | 162 mm | 432 mm | CRASH |
+| 0.30 s | 0.20 s | 2,035 mm | CRASH | CRASH |
+| 0.50 s | 0.30 s | CRASH | CRASH | CRASH |
+| *(raw, for reference)* | | *25 mm* | *75 mm* | *CRASH* |
+
+**The trend is monotonic: the faster the correction, the better the result.**
+The limit of that trend is trusting the measurement completely - which is the
+raw path. The dead reckoning contributes nothing and adds drift.
+
+## Why
+
+The estimator has **no accelerometer-bias state**. Two unmodelled accelerations
+feed straight into the integration:
+
+- accelerometer bias, 20 mm/s^2 1-sigma in the sensor model
+- gravity leaking through attitude error: the Part 2 budget put attitude RMS at
+  0.12 deg with all impairments, and 9.81 * sin(0.12 deg) = 20 mm/s^2
+
+Together roughly 0.04 m/s^2 of unmodelled acceleration, integrated twice and
+never estimated away. Over a 1.5 s correction time constant that is ~45 mm of
+position error generated faster than the filter removes it. Shortening the time
+constant reduces the drift but also discards the dead reckoning, which is why
+the best setting is the one closest to not having the filter at all.
+
+This is the same reason production flight stacks estimate accelerometer bias as
+an explicit state rather than treating the accelerometer as truth.
+
+## Status
+
+The estimator is **disabled by default**. The firmware keeps the behaviour that
+measurably works. The code is kept because the structure is correct - the
+missing piece is a bias state, not a different architecture.
+
+## Three fixes attempted, none worked
+
+Each was the obvious next thing, each was implemented and measured, and none
+beat the raw path.
+
+**1. Accelerometer bias as an estimated state.** Driven from the velocity
+innovation rotated into the body frame, clamped at 0.6 m/s^2, adapting on a
+separate slow time constant. Result: essentially no change (VIO 30 mm with
+bias against 30 mm without), and the bias time constant made no difference at
+all across 4 s, 12 s and 30 s. Bias was not the limiting factor.
+
+**2. Spreading the correction instead of stepping it.** With a 0.1 s time
+constant and fixes every 100 ms the per-fix correction clamps at 0.6, so 0.6 of
+a 0.5 m GPS error is a 0.3 m jump in the estimate - a 3 m/s velocity transient
+to the controller. The correction is now bled in one tick at a time across the
+interval to the next fix. Result: marginally worse (VIO 32 mm against 30 mm).
+
+**3. Re-sweeping the time constants with both of the above.** Same monotonic
+trend as before: faster is better, and the best setting is the one closest to
+having no filter.
+
+| tauP | tauV | tauB | VIO | optical flow | GPS |
+|---|---|---|---|---|---|
+| 0.08 s | 0.05 s | 8 s | 30 mm | 87 mm | CRASH |
+| 0.10 s | 0.06 s | 12 s | 32 mm | 102 mm | CRASH |
+| 0.15 s | 0.10 s | 12 s | 77 mm | 241 mm | CRASH |
+| 0.20 s | 0.12 s | 12 s | 170 mm | 444 mm | CRASH |
+| *(raw)* | | | *25 mm* | *75 mm* | *CRASH* |
+
+## Where the fault actually is
+
+Measured directly, with the controller flying on perfect sensors so that its
+own instability could not contaminate the result, and the estimator running in
+parallel on GPS data:
+
+| | RMS error vs truth | max |
+|---|---|---|
+| Raw GPS fix | 784 mm | 1,785 mm |
+| **Estimator output** | **1,054 mm** | **2,310 mm** |
+
+**The estimator is 270 mm RMS worse than the measurement it is correcting
+from.** It is degrading the signal, not bridging the delay. That rules out the
+controller and the gains: the fault is inside the filter.
+
+Dead reckoning over a 150 ms gap should be excellent - 0.04 m/s^2 of unmodelled
+acceleration integrated twice over 150 ms is 0.45 mm, four orders of magnitude
+below the error observed. So the integration is not the problem either.
+
+The strongest remaining suspect is the history update. On every fix the
+correction is applied to **all** stored samples, including those older than the
+measurement being fused. The next innovation is then computed against a past
+state that has already absorbed corrections from measurements taken after it -
+double counting, growing with every fix. A production filter re-propagates
+forward from the measurement time instead of shifting the whole buffer.
+
+## Status
+
+The estimator is **disabled by default**; the firmware keeps the behaviour that
+measurably works. The code stays because the surrounding structure is right -
+the history buffer, the innovation computed against the measurement's own
+timestamp, the bias state, the smoothed correction. The defect is in how the
+correction propagates through the history.
+
+## The history fix: real, measured, and not sufficient
+
+The whole-buffer shift was replaced with forward re-propagation. Only samples
+at or after the measurement's timestamp are corrected, and a velocity
+correction `dv` applied at `t0` moves those samples' position by `dv*(t-t0)` -
+a ramp, which is what re-integrating from the corrected state produces, rather
+than the constant offset the old code applied.
+
+Measured on the same isolated test (controller on perfect sensors, estimator
+running in parallel on GPS):
+
+| | RMS error vs truth |
+|---|---|
+| Raw GPS fix | 763 mm |
+| Estimator, whole-buffer shift | 1,054 mm (**270 mm worse than raw**) |
+| Estimator, forward re-propagation | 862 mm (**99 mm worse than raw**) |
+
+The double counting was real and removing it recovered 171 mm. GPS also stopped
+crashing outright in several configurations, drifting ~16 m instead.
+
+## And the estimator is accurate - over short windows
+
+With tauP 0.30 s / tauV 0.20 s on VIO, measured over 12 s:
+
+| | |
+|---|---|
+| Estimator error vs truth | **11.1 mm RMS, 33.8 mm max** |
+| Same with the bias state disabled | 11.0 mm RMS, 33.5 mm max |
+
+11 mm against a sensor with 10 mm of noise is the filter working as intended.
+It also settles the bias question: the accelerometer-bias state makes no
+measurable difference at all, in either direction.
+
+Pure dead reckoning was checked separately and is not the problem either - with
+fixes cut off entirely it adds only ~60 mm over 500 ms.
+
+## What is still wrong
+
+Over 30 s rather than 12 s, the closed loop diverges on every sensor:
+
+| Source | raw, xy max | with estimator | estimator error |
+|---|---|---|---|
+| perfect | 17 mm | CRASHED | 142 mm |
+| VIO | 25 mm | CRASHED | 73 mm |
+| optical flow | 75 mm | CRASHED | 83 mm |
+| GPS | CRASHED | CRASHED | 386 mm |
+
+So the estimator is accurate for the first ten seconds or so and then slowly
+destabilises the loop. That is a **slow divergence**, not the delay-handling
+fault that Part 4 set out to fix - a different problem, and an unsolved one.
+The most likely candidates are the phase lag the filter adds to an already
+delay-sensitive loop (Part 3 showed 150 ms of delay costs ten metres), and
+feedback between the filter's own correction and the control action, which the
+isolated open-loop test cannot show by construction.
+
+## Status
+
+The estimator remains **disabled by default**. The firmware ships the raw path,
+which is measurably the best behaviour available today: VIO 25 mm, optical flow
+75 mm, GPS unflyable.
+
+What was established:
+- the whole-buffer shift was a genuine bug, worth 171 mm, now fixed
+- the accelerometer-bias state is not the limiting factor - measured twice
+- dead reckoning is not the limiting factor - ~60 mm over 500 ms
+- the filter is accurate over short windows (11 mm RMS on VIO)
+- something in the closed loop diverges over tens of seconds, and it is not yet
+  identified
+
+## Instrumenting the divergence
+
+The bias, innovation and correction were logged across a full run on VIO.
+Exactly one quantity grows without bound:
+
+| t | \|bias\| m/s^2 | estimator error | tilt | vehicle drift |
+|---|---|---|---|---|
+| 5 s | 0.0031 | 3 mm | 0.3 deg | 24 mm |
+| 15 s | 0.0088 | 9 mm | 0.8 deg | 96 mm |
+| 25 s | 0.0173 | 58 mm | 7.3 deg | 542 mm |
+| 35 s | **0.1427** | 119 mm | 20.3 deg | **7,249 mm** |
+
+The estimator's own error stays small the whole way down. The accelerometer
+bias ramps continuously and never converges.
+
+The mechanism is clear: the bias update was a pure integrator on the velocity
+innovation, so it attributed *all* innovation to sensor bias, including the
+part caused by the vehicle genuinely moving differently than predicted. The
+bias then feeds back into the predicted acceleration, which produces more
+innovation. The clamp was 0.6 m/s^2 - thirty times the 20 mm/s^2 the sensor
+model actually has - so nothing stopped it.
+
+**This also corrects an earlier claim in this document.** The measurement that
+"the bias state makes no measurable difference" was taken over 12 s, when the
+bias was still 0.008. It matters enormously by 35 s. A 12 s window was too
+short to see it, and the conclusion drawn from it was wrong.
+
+## Two fixes, and the result that ends the line of work
+
+**Bias clamped to 4 sigma (0.08 m/s^2) and given a 25 s leak**, so only a
+persistent innovation can hold it away from zero. The bias now saturates at
+the clamp instead of ramping - and the loop still diverges.
+
+**Bias state removed entirely** - and the loop still diverges, identically.
+
+| 45 s runs | VIO | optical flow | GPS |
+|---|---|---|---|
+| bias on, clamped + leaking | CRASH | CRASH | CRASH |
+| bias state removed | CRASH | CRASH | CRASH |
+| **raw measurement, no filter** | **30 mm** | **83 mm** | CRASH |
+
+**The bias was not the root cause.** It was a real defect - the ramp is
+visible and it is fixed - but removing it changes nothing. The complementary
+filter destabilises this control loop over tens of seconds regardless of bias
+state, time constants, correction smoothing, or history handling.
+
+## Conclusion
+
+The estimator is accurate open loop - 11 mm RMS on VIO against a sensor with
+10 mm of noise - and unstable closed loop. That gap is the whole finding. A
+filter that tracks well in isolation can still destroy the system it feeds,
+because the loop sees its phase lag, not its RMS error.
+
+Everything a hand-tuned complementary filter offers has now been tried and
+measured:
+
+| Attempt | Outcome |
+|---|---|
+| per-fix gains | meaningless across sensor rates |
+| time-constant gains | monotonic - best setting is no filter |
+| accelerometer bias state | ramped without bound; fixed; not the cause |
+| smoothed correction injection | marginally worse |
+| forward re-propagation of history | real bug, worth 171 mm, not sufficient |
+| bias clamp matched to physics + leak | bias bounded, loop still diverges |
+| bias removed entirely | loop still diverges |
+
+The honest next step is not another gain. It is a filter that carries a
+covariance, so it can weigh a measurement against its own confidence and reject
+corrections that disagree with its state - which is exactly why PX4 and
+ArduPilot both run an EKF here rather than a complementary filter. That is a
+substantial piece of work and it is the correct one.
+
+## Status
+
+The estimator is **disabled by default** and the firmware ships the raw path,
+which remains the best measured behaviour: VIO 30 mm, optical flow 83 mm, GPS
+unflyable. GPS without a translational estimator is an open limitation, stated
+rather than hidden.
