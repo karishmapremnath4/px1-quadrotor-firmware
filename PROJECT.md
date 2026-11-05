@@ -258,14 +258,14 @@ It flies. See `docs/RESULTS.md` for every measured number; the headlines:
 
 | | |
 |---|---|
-| Hover | 1.1989 m, **+-1.85 mm** hold, 4.2 mm drift over 15 s |
+| Hover | 1.1968 m, **+-0.61 mm** hold, 4.3 mm drift over 15 s |
 | Square mission, 2 m legs | settles 17-60 mm, peak tilt 2.1 deg |
 | Planned route around a wall | 7.78 m flown against 7.40 m planned, no contact |
 | Firmware tick | p50 **0.29 us**, p99 0.67 us (~2.8% of a 1 ms budget scaled to an M4) |
 | IMU freeze detected | **21 ms**, controlled descent |
 | Position loss detected | **301 ms**, controlled landing |
 | Survives | 30 rad/s roll impulse; 2.0 N wind (26% of weight) |
-| Position sources that work | VIO 30 mm, optical flow 83 mm |
+| Position sources that work | **all four**: perfect 16 mm, VIO 22 mm, optical flow 36 mm, GPS 538 mm |
 | Unit tests | 474 checks, 0 failures |
 
 ### Six bugs found by closing the loop
@@ -298,30 +298,49 @@ With a realistic IMU, attitude error is dominated by **bias, roughly 50x over
 everything else**. 16-bit quantisation contributes 0.0002 deg and sample jitter
 0.0035 deg. Resolution and filtering are not the bottleneck; calibration is.
 
-### What is known not to work
+### Nine bugs found by closing the loop
 
-A hand-tuned complementary position filter. Seven approaches were implemented
-and measured (Part 4 of `docs/RESULTS.md`); the estimator is accurate open loop
-(11 mm RMS on VIO) and destabilises the closed loop over tens of seconds
-regardless of bias state, gains, or history handling. It is **disabled by
-default**; the firmware ships the raw path.
+7. **The attitude estimate was half the truth during manoeuvres.** A frequency
+   sweep showed the aircraft pitching to 1.53x the commanded angle while the
+   firmware reported 0.77x - accelerometer coupling the magnitude gate could
+   not detect, because in tilted flight the specific force magnitude stays near
+   g while its direction is wrong. Fixed by gating on the horizontal body
+   component instead: a quadrotor's thrust is purely along body z, so
+   horizontal specific force is translation, never tilt.
+8. **The position loop's damping ratio was 0.30, not 0.70.** The second-order
+   formula ignores the phase lag of the attitude and rate loops beneath it.
+   Found with a swept frequency response; one gain took hover hold from
+   +-1.85 mm to +-0.61 mm.
+9. **Changing a gain by rebuilding the PID** discarded its integrator at the
+   sensor's full rate.
+
+### What two estimators cost, and what actually fixed it
+
+A complementary filter and then a Kalman filter were built to compensate for
+GPS's 150 ms of transport delay. Both destabilised the loop. After the damping
+fix, 150 ms of lag turned out to cost **20 mm**, not the 9,829 mm that had
+motivated them - roughly 400 lines written to compensate for a mistuned loop.
+
+GPS now flies because the position loop is **scheduled from the delay the
+driver reports**: effective delay (fix age plus zero-order hold) selects the
+gain, with thresholds one step inside each measured stability limit. One
+firmware matches the per-sensor optimum on all four sources.
+
+The lesson, kept deliberately: **measure the plant before compensating for it.**
+`sim/bode.py` found both the damping error and the attitude coupling, and took
+one afternoon.
 
 ## Next step
 
-A position/velocity EKF with a covariance, so the filter can weigh a
-measurement against its own confidence and reject corrections that disagree
-with its state. This is what PX4 and ArduPilot both run, and the Part 4 result
-is the argument for it. **The test that matters: GPS going from CRASHED to a
-number.**
-
-After that, in order: a register-level sensor driver layer, cross-compilation
-to Cortex-M4 with flash and RAM reported, and hardware-in-the-loop on a dev
-board to turn the timing projection into a measurement.
+Register-level sensor drivers and cross-compilation to Cortex-M4 with flash and
+RAM reported, then hardware-in-the-loop on a dev board to turn the timing
+projection into a measurement.
 
 ## Known limitations
 
 - **No real silicon.** Every timing figure is host-measured and scaled.
-- **GPS is unflyable** without a translational estimator.
+- The Kalman filter (mode 2) is **disabled**; the raw path with gain
+  scheduling beats it on every sensor tested.
 - **Gains are reasoned and corrected by measurement, not optimally tuned.**
 - The serpentine maze needs 256 KB of A* node pool and does not fit the
   target's 192 KB - planned but never flown.
