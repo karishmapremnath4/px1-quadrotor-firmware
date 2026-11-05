@@ -110,6 +110,16 @@ const FlightController::Output& FlightController::tick(const SensorFrame& s)
         st_.vel = Vec3{};
     }
 
+    // A fix carries its own age; the interval between fixes adds half a
+    // sample of zero-order hold on top. Both are measured, not assumed.
+    if (s.pos_valid) {
+        const float zoh = 0.5f * static_cast<float>(fix_gap_) * dt * 1000.0f;
+        ctl_.scheduleForDelay(s.pos_lag_ms + zoh);
+        fix_gap_ = 0;
+    } else if (fix_gap_ < 10000) {
+        ++fix_gap_;
+    }
+
     checkFaults(s);
 
     if (!out_.armed || out_.mode == Mode::Disarmed) {

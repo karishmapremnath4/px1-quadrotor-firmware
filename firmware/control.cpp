@@ -39,6 +39,21 @@ Controller::Controller()
     pos_z_ (5.0f, 2.00f, 0.0f, 3.0f, 9.00f)
 {}
 
+void Controller::scheduleForDelay(float d_ms)
+{
+    // Thresholds sit one step inside each measured limit, so a sensor is never
+    // run at the gain that was only marginally stable for its delay.
+    float kp, kv;
+    if      (d_ms <  60.0f) { kp = 1.3f; kv = 2.4f; }
+    else if (d_ms < 120.0f) { kp = 0.9f; kv = 2.4f; }
+    else if (d_ms < 190.0f) { kp = 0.6f; kv = 3.2f; }
+    else                    { kp = 0.4f; kv = 3.2f; }
+    if (kp == pos_x_.kp()) return;        // nothing to do, keep the integrator
+    pos_x_.setGains(kp, 0.0f);
+    pos_y_.setGains(kp, 0.0f);
+    kv_xy_ = kv;
+}
+
 void Controller::reset()
 {
     rate_r_.reset(); rate_p_.reset(); rate_y_.reset();
@@ -66,8 +81,8 @@ void Controller::position(const State& st, Vec3 sp, float dt)
     // one contribute phase lag the single-loop formula does not know about.
     // kv = 2.4 flattens the peak to -0.1 dB and improves position tracking
     // from 30 mm to 23 mm. See docs/RESULTS.md Part 6 and sim/bode.py.
-    const float ax = pos_x_.step(sp.x - st.pos.x, dt) - 2.4f*st.vel.x;
-    const float ay = pos_y_.step(sp.y - st.pos.y, dt) - 2.4f*st.vel.y;
+    const float ax = pos_x_.step(sp.x - st.pos.x, dt) - kv_xy_*st.vel.x;
+    const float ay = pos_y_.step(sp.y - st.pos.y, dt) - kv_xy_*st.vel.y;
     const float az = pos_z_.step(sp.z - st.pos.z, dt) - 3.2f*st.vel.z;
 
     // Underactuation made explicit: the only way to get horizontal force is

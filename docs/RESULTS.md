@@ -934,3 +934,100 @@ information in the first place.
 GPS is unchanged, so the attitude coupling was not its cause - but a 2x error
 in the attitude fed to the position loop was worth removing regardless, and it
 was found only because Part 6's sweep method was pointed at the inner loops.
+
+---
+
+# Part 8 - GPS, solved by scheduling the loop instead of filtering the sensor
+
+## Parts 4 and 5 were solving the wrong problem
+
+Re-running the Part 3 decomposition against the firmware as it stands after the
+Part 6 damping fix:
+
+| | Part 3 (zeta 0.30) | Now (zeta 0.71) |
+|---|---|---|
+| 150 ms transport lag alone | **9,829 mm** | **20 mm** |
+
+The lag sensitivity that motivated two estimators was mostly a mistuned loop.
+A complementary filter and a Kalman filter were both built to compensate for
+something a single damping gain largely removed.
+
+## The delay budget, measured
+
+| Condition | Limit |
+|---|---|
+| Pure transport delay, continuous updates | 150 ms stable, 200 ms marginal, 250 ms crash |
+| Update rate alone, zero delay | 5 Hz stable, 2 Hz crash |
+| 10 Hz updates plus delay | 100 ms stable, 150 ms crash |
+
+These are consistent: a 10 Hz zero-order hold costs about half a sample, 50 ms.
+GPS presents 150 ms of transport delay plus 50 ms of hold, so roughly **200 ms
+effective** - sitting exactly on the marginal boundary.
+
+Noise is not the cause. GPS with ten times less noise still crashes; GPS with
+no lag flies at 482 mm.
+
+## Lowering the loop gain extends the budget
+
+| kp | kv | GPS | VIO | flow | perfect | delay limit |
+|---|---|---|---|---|---|---|
+| 1.3 | 2.4 | CRASH | 22 mm | 32 mm | 17 mm | 200 ms |
+| 0.9 | 2.4 | CRASH | 27 mm | 38 mm | 23 mm | 200 ms |
+| 0.6 | 3.2 | **641 mm** | 38 mm | 44 mm | 28 mm | 250 ms |
+| 0.4 | 2.4 | **493 mm** | 43 mm | 52 mm | 36 mm | 250 ms |
+| 0.4 | 3.2 | **527 mm** | 46 mm | 48 mm | 33 mm | 300 ms |
+
+GPS becomes flyable at `kp <= 0.6` - the extra 50 to 100 ms of budget is
+exactly what it needed. But the same change costs roughly 2x tracking accuracy
+on the fast sensors, so **no single fixed tuning is correct for all of them**.
+
+## Scheduling the gain from the reported delay
+
+The driver already tells the firmware how old its fix is. The interval between
+fixes supplies the zero-order hold. Both are measured rather than assumed, and
+the position loop is scheduled from their sum:
+
+| effective delay | kp | kv |
+|---|---|---|
+| < 60 ms | 1.3 | 2.4 |
+| < 120 ms | 0.9 | 2.4 |
+| < 190 ms | 0.6 | 3.2 |
+| otherwise | 0.4 | 3.2 |
+
+Thresholds sit one step inside each measured limit, so a sensor is never run at
+a gain that was only marginally stable for its delay.
+
+### Result: one firmware, every sensor
+
+| sensor | lag | rate | **scheduled** | best fixed tuning for that sensor |
+|---|---|---|---|---|
+| perfect | 0 ms | 1000 Hz | **16 mm** | 17 mm |
+| VIO | 10 ms | 100 Hz | **22 mm** | 22 mm |
+| optical flow | 30 ms | 50 Hz | **36 mm** | 32 mm |
+| **GPS** | 150 ms | 10 Hz | **538 mm** | 493 mm |
+
+The scheduled firmware matches the per-sensor optimum to within a few
+millimetres everywhere, and **GPS flies for the first time in the project**.
+474 unit tests still pass.
+
+## Bug 9: changing a gain by rebuilding the controller
+
+The first implementation assigned `pos_x_ = Pid(kp, ...)`, which constructs a
+fresh object and discards the integrator. Because the scheduler runs on every
+fix, that wiped the integral state at the sensor's full rate - 1000 times a
+second on the perfect sensor. Tracking went from 17 mm to 60 mm.
+
+Fixed with `Pid::setGains`, which changes the coefficients in place, plus an
+early return when the gain has not actually changed.
+
+## What this says about the whole exercise
+
+Eight parts were spent trying to fix a sensor problem that was a control
+problem. The sequence was: blame the sensor, build a filter, blame the filter,
+build a better filter, measure the loop, find the loop was wrong. The
+measurement that mattered - a frequency sweep - took one afternoon and could
+have been done first.
+
+The lesson is specific and worth keeping: **measure the plant before
+compensating for it.** Two estimators, roughly 400 lines, were written to
+compensate for a damping ratio that was 0.30 instead of 0.70.

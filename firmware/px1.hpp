@@ -59,6 +59,11 @@ public:
 
     float step(float err, float dt);
     void  reset() { i_ = 0; prev_ = 0; has_prev_ = false; }
+    // Change gains WITHOUT discarding the integrator. Rebuilding the object
+    // instead wipes the integral state, and when the scheduler runs on every
+    // fix that means wiping it at the sensor's full rate.
+    void  setGains(float kp, float kd) { kp_ = kp; kd_ = kd; }
+    float kp() const { return kp_; }
 
 private:
     float kp_{}, ki_{}, kd_{}, ilim_{}, olim_{};
@@ -102,6 +107,12 @@ class Controller {
 public:
     Controller();
     void reset();
+    // Schedule the position loop from the delay its feedback actually carries.
+    // Measured delay budget (docs/RESULTS.md Part 8):
+    //   kp 1.3 -> 200 ms,  kp 0.6 -> 250 ms,  kp 0.4 (kv 3.2) -> 300 ms
+    // A fast sensor should get the fast loop; a slow one needs the margin more
+    // than it needs the bandwidth.
+    void scheduleForDelay(float effective_delay_ms);
     void position (const State& st, Vec3 sp, float dt);   //  50 Hz
     void attitude (const State& st, float yaw_sp, float dt); // 250 Hz
     Mixer::Result rate(const State& st, float dt);        // 1000 Hz
@@ -120,6 +131,7 @@ private:
     Pid  rate_r_, rate_p_, rate_y_;
     Pid  att_r_,  att_p_,  att_y_;
     Pid  pos_x_,  pos_y_,  pos_z_;
+    float kv_xy_{2.4f};
     Vec3  rate_sp_{};
     float tilt_r_{}, tilt_p_{}, thrust_sp_{kMass * kG};
     bool  tilt_override_{false};
@@ -184,7 +196,7 @@ private:
     int    est_mode_{0};
     Controller ctl_{};
     Ahrs   ahrs_{};
-    std::uint32_t tick_{}, imu_stale_{}, pos_stale_{};
+    std::uint32_t tick_{}, imu_stale_{}, pos_stale_{}, fix_gap_{};
     Vec3   last_gyro_{}, last_accel_{};
 };
 
