@@ -1126,3 +1126,86 @@ and the string substitution that matched nothing. All three produced
 `if (a) x; if (b) y;` where the second statement reads as though guarded by
 the first. Clang had compiled them silently for the whole project. Building
 for a second toolchain is worth doing for this alone.
+
+---
+
+# Part 10 - Hardware-in-the-loop, everything except the hardware
+
+MuJoCo runs the physics on the host; the firmware runs on the other side of a
+link and never knows the difference. One framed exchange per control tick.
+
+```
+   host (MuJoCo)                         target
+   ------------                          ------
+   read sensors from sim  ---- REQ ---->  px1_tick()
+   step physics 2x 0.5ms  <--- RSP -----  4 thrusts + cycle count
+```
+
+## What was built
+
+| file | |
+|---|---|
+| `hil/PROTOCOL.md` | framing, payload layout, CRC, timing budget |
+| `hil/crc16.h` | CRC-16/CCITT shared **verbatim** by host and target, so a framing bug cannot hide behind two implementations |
+| `hil/hil_target.cpp` | the only code that knows a host exists; 4 porting hooks are the entire board-specific surface |
+| `hil/hil_posix.cpp` | those 4 hooks over stdin/stdout, for validation without a board |
+| `hil/hil_host.py` | host side; talks to a serial port or a subprocess identically |
+| `hil/run_hil.py` | flies the MuJoCo model with the firmware behind the link |
+
+`hil_target.cpp` compiles clean for both the host and Cortex-M4 at
+`-Wall -Wextra -Werror`.
+
+## Validated without hardware
+
+Running the **same** `hil_target.cpp` that will run on a board, as a subprocess
+over pipes:
+
+| | |
+|---|---|
+| Protocol round-trip | 2,000 frames, **zero CRC or framing errors** |
+| Closed-loop flight through the link | 12,000 frames, **0 faults** |
+| Altitude | 1.1989 m, +-1.82 mm |
+| Horizontal drift | 4.3 mm |
+
+The first protocol test produced `mode 5, fault 2` - FAILSAFE, IMU. That was
+correct: the test sent a byte-identical sensor frame every tick, and the
+stuck-sensor detector fired exactly as designed. Useful confirmation that the
+real firmware was executing rather than a stub.
+
+## Bug 11: a one-byte buffer overrun in my own protocol
+
+The target declared `kReqPayload = 76` and then read `p[76]` for `pos_valid` -
+one byte past the declared payload. The payload is 19 float32 (76 bytes) plus
+one uint8, so the length is **77**. Caught by writing the host encoder against
+the spec and finding the two disagreed; fixed in the target, the spec and the
+host together.
+
+Worth noting what did *not* catch it: the target compiled clean under two
+toolchains at `-Werror`, because the overrun is into a buffer that is large
+enough by accident.
+
+## What this proves, and what it does not
+
+**Proves:** the firmware runs as a separate program behind a framed link and
+closes the loop through it; the protocol is correct end to end; the porting
+surface is four functions.
+
+**Does not prove:** anything about silicon. No board was connected. The cycle
+counts are host nanoseconds, and `run_hil.py` says so rather than reporting
+them as chip cycles.
+
+## What remains
+
+Implement `hil_uart_init`, `hil_uart_read`, `hil_uart_write` and `hil_cycles`
+for a specific board, flash it, and run:
+
+```
+python3 hil/run_hil.py --port /dev/cu.usbmodemXXXX
+```
+
+That prints real cycles per tick. Everything above it is already tested.
+
+**Blocked on:** a dev board connected to this machine, and a toolchain for it.
+Neither is present - no serial device is attached, and no ESP-IDF, PlatformIO,
+arduino-cli, openocd or st-flash is installed. The ARM cross-compiler is, so
+an STM32 board is the shorter path from here than an ESP32.
