@@ -330,11 +330,27 @@ The lesson, kept deliberately: **measure the plant before compensating for it.**
 `sim/bode.py` found both the damping error and the attitude coupling, and took
 one afternoon.
 
+### On the target
+
+Cross-compiles for an STM32F407VG with a hand-written linker script and
+startup, GCC 14.3 for Cortex-M4F.
+
+| | | |
+|---|---|---|
+| FLASH | 15,836 B of 1,048,576 | 1.51% |
+| SRAM | 125,160 B of 131,072 | **95.5%** |
+| Deepest stack frame | 1,640 B | `Planner::shortcut` |
+| Dynamic allocation | none | verified with `nm`; `_sbrk` stubbed to fail |
+
+The first link overflowed SRAM by 34,136 bytes. Flash is not the constraint;
+RAM is, by a factor of sixty, and all of the imbalance is the A* node pool.
+95.5% is a marginal fit, not a comfortable one.
+
 ## Next step
 
-Register-level sensor drivers and cross-compilation to Cortex-M4 with flash and
-RAM reported, then hardware-in-the-loop on a dev board to turn the timing
-projection into a measurement.
+Register-level sensor drivers (SPI IMU, I2C barometer, timer PWM out), then
+hardware-in-the-loop on a dev board to turn the cycle-count projection into a
+measurement. Neither is started.
 
 ## Known limitations
 
