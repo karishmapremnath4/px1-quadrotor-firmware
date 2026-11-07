@@ -1,21 +1,21 @@
 Archive member included to satisfy reference by file (symbol)
 
 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_acos.o)
-                              build/arm/firmware/px1.cpp.o (acosf)
+                              build/arm/hil/firmware/px1.cpp.o (acosf)
 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_asin.o)
-                              build/arm/firmware/ahrs.cpp.o (asinf)
+                              build/arm/hil/firmware/ahrs.cpp.o (asinf)
 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_atan2.o)
-                              build/arm/firmware/ahrs.cpp.o (atan2f)
+                              build/arm/hil/firmware/ahrs.cpp.o (atan2f)
 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_sqrt.o)
-                              build/arm/firmware/ahrs.cpp.o (sqrtf)
+                              build/arm/hil/firmware/ahrs.cpp.o (sqrtf)
 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_cos.o)
-                              build/arm/firmware/control.cpp.o (cosf)
+                              build/arm/hil/firmware/control.cpp.o (cosf)
 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fabs.o)
                               /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_acos.o) (fabsf)
 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_nan.o)
                               /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_acos.o) (nanf)
 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_sin.o)
-                              build/arm/firmware/control.cpp.o (sinf)
+                              build/arm/hil/firmware/control.cpp.o (sinf)
 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_cos.o)
                               /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_cos.o) (__kernel_cosf)
 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_sin.o)
@@ -29,9 +29,9 @@ Archive member included to satisfy reference by file (symbol)
 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_sqrt.o)
                               /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_sqrt.o) (__ieee754_sqrtf)
 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_ceil.o)
-                              build/arm/firmware/algo.cpp.o (ceilf)
+                              build/arm/hil/firmware/algo.cpp.o (ceilf)
 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_floor.o)
-                              build/arm/firmware/algo.cpp.o (floorf)
+                              build/arm/hil/firmware/algo.cpp.o (floorf)
 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_rem_pio2.o)
                               /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_cos.o) (__ieee754_rem_pio2f)
 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_atan.o)
@@ -41,69 +41,75 @@ Archive member included to satisfy reference by file (symbol)
 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_scalbn.o)
                               /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_rem_pio2.o) (scalbnf)
 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memset.o)
-                              build/arm/firmware/algo.cpp.o (memset)
+                              build/arm/hil/firmware/algo.cpp.o (memset)
 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-errno.o)
                               /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_acos.o) (__errno)
 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-impure.o)
                               /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-errno.o) (_impure_ptr)
 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memcpy-stub.o)
-                              build/arm/firmware/algo.cpp.o (memcpy)
+                              build/arm/hil/firmware/algo.cpp.o (memcpy)
 
 Discarded input sections
 
- .group         0x00000000        0xc build/arm/firmware/ahrs.cpp.o
- .text          0x00000000        0x0 build/arm/firmware/ahrs.cpp.o
- .data          0x00000000        0x0 build/arm/firmware/ahrs.cpp.o
- .bss           0x00000000        0x0 build/arm/firmware/ahrs.cpp.o
- .group         0x00000000        0x8 build/arm/firmware/algo.cpp.o
- .text          0x00000000        0x0 build/arm/firmware/algo.cpp.o
- .data          0x00000000        0x0 build/arm/firmware/algo.cpp.o
- .bss           0x00000000        0x0 build/arm/firmware/algo.cpp.o
+ .group         0x00000000        0xc build/arm/hil/firmware/ahrs.cpp.o
+ .text          0x00000000        0x0 build/arm/hil/firmware/ahrs.cpp.o
+ .data          0x00000000        0x0 build/arm/hil/firmware/ahrs.cpp.o
+ .bss           0x00000000        0x0 build/arm/hil/firmware/ahrs.cpp.o
+ .group         0x00000000        0x8 build/arm/hil/firmware/algo.cpp.o
+ .text          0x00000000        0x0 build/arm/hil/firmware/algo.cpp.o
+ .data          0x00000000        0x0 build/arm/hil/firmware/algo.cpp.o
+ .bss           0x00000000        0x0 build/arm/hil/firmware/algo.cpp.o
  .text._ZNK3px113OccupancyGrid13occupiedCountEv
-                0x00000000       0x3c build/arm/firmware/algo.cpp.o
- .text          0x00000000        0x0 build/arm/firmware/control.cpp.o
- .data          0x00000000        0x0 build/arm/firmware/control.cpp.o
- .bss           0x00000000        0x0 build/arm/firmware/control.cpp.o
- .text          0x00000000        0x0 build/arm/firmware/kf.cpp.o
- .data          0x00000000        0x0 build/arm/firmware/kf.cpp.o
- .bss           0x00000000        0x0 build/arm/firmware/kf.cpp.o
- .group         0x00000000        0x8 build/arm/firmware/mixer.cpp.o
- .group         0x00000000        0x8 build/arm/firmware/mixer.cpp.o
- .group         0x00000000        0x8 build/arm/firmware/mixer.cpp.o
- .text          0x00000000        0x0 build/arm/firmware/mixer.cpp.o
- .data          0x00000000        0x0 build/arm/firmware/mixer.cpp.o
- .bss           0x00000000        0x0 build/arm/firmware/mixer.cpp.o
- .text          0x00000000        0x0 build/arm/firmware/posest.cpp.o
- .data          0x00000000        0x0 build/arm/firmware/posest.cpp.o
- .bss           0x00000000        0x0 build/arm/firmware/posest.cpp.o
+                0x00000000       0x3c build/arm/hil/firmware/algo.cpp.o
+ .text          0x00000000        0x0 build/arm/hil/firmware/control.cpp.o
+ .data          0x00000000        0x0 build/arm/hil/firmware/control.cpp.o
+ .bss           0x00000000        0x0 build/arm/hil/firmware/control.cpp.o
+ .text          0x00000000        0x0 build/arm/hil/firmware/kf.cpp.o
+ .data          0x00000000        0x0 build/arm/hil/firmware/kf.cpp.o
+ .bss           0x00000000        0x0 build/arm/hil/firmware/kf.cpp.o
+ .group         0x00000000        0x8 build/arm/hil/firmware/mixer.cpp.o
+ .group         0x00000000        0x8 build/arm/hil/firmware/mixer.cpp.o
+ .group         0x00000000        0x8 build/arm/hil/firmware/mixer.cpp.o
+ .text          0x00000000        0x0 build/arm/hil/firmware/mixer.cpp.o
+ .data          0x00000000        0x0 build/arm/hil/firmware/mixer.cpp.o
+ .bss           0x00000000        0x0 build/arm/hil/firmware/mixer.cpp.o
+ .text          0x00000000        0x0 build/arm/hil/firmware/posest.cpp.o
+ .data          0x00000000        0x0 build/arm/hil/firmware/posest.cpp.o
+ .bss           0x00000000        0x0 build/arm/hil/firmware/posest.cpp.o
  .text._ZN3px112PosEstimator5resetEv
-                0x00000000       0x48 build/arm/firmware/posest.cpp.o
+                0x00000000       0x48 build/arm/hil/firmware/posest.cpp.o
  .text._ZN3px112PosEstimator7predictERKNS_4Vec3ERKNS_4QuatEf
-                0x00000000      0x1a0 build/arm/firmware/posest.cpp.o
+                0x00000000      0x1a0 build/arm/hil/firmware/posest.cpp.o
  .text._ZN3px112PosEstimator4fuseERKNS_4Vec3ES3_ffRKNS_4QuatE
-                0x00000000      0x478 build/arm/firmware/posest.cpp.o
- .comment       0x00000000       0x47 build/arm/firmware/posest.cpp.o
+                0x00000000      0x478 build/arm/hil/firmware/posest.cpp.o
+ .comment       0x00000000       0x47 build/arm/hil/firmware/posest.cpp.o
  .ARM.attributes
-                0x00000000       0x34 build/arm/firmware/posest.cpp.o
- .text          0x00000000        0x0 build/arm/firmware/px1.cpp.o
- .data          0x00000000        0x0 build/arm/firmware/px1.cpp.o
- .bss           0x00000000        0x0 build/arm/firmware/px1.cpp.o
- .text          0x00000000        0x0 build/arm/target/stm32f407/main.cpp.o
- .data          0x00000000        0x0 build/arm/target/stm32f407/main.cpp.o
- .bss           0x00000000        0x0 build/arm/target/stm32f407/main.cpp.o
- .text          0x00000000        0x0 build/arm/target/stm32f407/startup.c.o
- .data          0x00000000        0x0 build/arm/target/stm32f407/startup.c.o
- .bss           0x00000000        0x0 build/arm/target/stm32f407/startup.c.o
- .text._sbrk    0x00000000        0x6 build/arm/target/stm32f407/startup.c.o
- .text._write   0x00000000        0x4 build/arm/target/stm32f407/startup.c.o
- .text._close   0x00000000        0x6 build/arm/target/stm32f407/startup.c.o
- .text._lseek   0x00000000        0x4 build/arm/target/stm32f407/startup.c.o
- .text._read    0x00000000        0x4 build/arm/target/stm32f407/startup.c.o
- .text._fstat   0x00000000        0x4 build/arm/target/stm32f407/startup.c.o
- .text._isatty  0x00000000        0x4 build/arm/target/stm32f407/startup.c.o
- .text._exit    0x00000000        0x2 build/arm/target/stm32f407/startup.c.o
- .text._kill    0x00000000        0x6 build/arm/target/stm32f407/startup.c.o
- .text._getpid  0x00000000        0x4 build/arm/target/stm32f407/startup.c.o
+                0x00000000       0x34 build/arm/hil/firmware/posest.cpp.o
+ .text          0x00000000        0x0 build/arm/hil/firmware/px1.cpp.o
+ .data          0x00000000        0x0 build/arm/hil/firmware/px1.cpp.o
+ .bss           0x00000000        0x0 build/arm/hil/firmware/px1.cpp.o
+ .text          0x00000000        0x0 build/arm/hil/hil/hil_target.cpp.o
+ .data          0x00000000        0x0 build/arm/hil/hil/hil_target.cpp.o
+ .bss           0x00000000        0x0 build/arm/hil/hil/hil_target.cpp.o
+ .text          0x00000000        0x0 build/arm/hil/target/stm32f407/startup.c.o
+ .data          0x00000000        0x0 build/arm/hil/target/stm32f407/startup.c.o
+ .bss           0x00000000        0x0 build/arm/hil/target/stm32f407/startup.c.o
+ .text._sbrk    0x00000000        0x6 build/arm/hil/target/stm32f407/startup.c.o
+ .text._write   0x00000000        0x4 build/arm/hil/target/stm32f407/startup.c.o
+ .text._close   0x00000000        0x6 build/arm/hil/target/stm32f407/startup.c.o
+ .text._lseek   0x00000000        0x4 build/arm/hil/target/stm32f407/startup.c.o
+ .text._read    0x00000000        0x4 build/arm/hil/target/stm32f407/startup.c.o
+ .text._fstat   0x00000000        0x4 build/arm/hil/target/stm32f407/startup.c.o
+ .text._isatty  0x00000000        0x4 build/arm/hil/target/stm32f407/startup.c.o
+ .text._exit    0x00000000        0x2 build/arm/hil/target/stm32f407/startup.c.o
+ .text._kill    0x00000000        0x6 build/arm/hil/target/stm32f407/startup.c.o
+ .text._getpid  0x00000000        0x4 build/arm/hil/target/stm32f407/startup.c.o
+ .text          0x00000000        0x0 build/arm/hil/hil/board_stm32f407.c.o
+ .data          0x00000000        0x0 build/arm/hil/hil/board_stm32f407.c.o
+ .bss           0x00000000        0x0 build/arm/hil/hil/board_stm32f407.c.o
+ .text          0x00000000        0x0 build/arm/hil/hil/hil_entry.c.o
+ .data          0x00000000        0x0 build/arm/hil/hil/hil_entry.c.o
+ .bss           0x00000000        0x0 build/arm/hil/hil/hil_entry.c.o
  .text          0x00000000        0x0 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_acos.o)
  .data          0x00000000        0x0 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_acos.o)
  .bss           0x00000000        0x0 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_acos.o)
@@ -186,15 +192,17 @@ SRAM             0x20000000         0x00020000         rw
 
 Linker script and memory map
 
-LOAD build/arm/firmware/ahrs.cpp.o
-LOAD build/arm/firmware/algo.cpp.o
-LOAD build/arm/firmware/control.cpp.o
-LOAD build/arm/firmware/kf.cpp.o
-LOAD build/arm/firmware/mixer.cpp.o
-LOAD build/arm/firmware/posest.cpp.o
-LOAD build/arm/firmware/px1.cpp.o
-LOAD build/arm/target/stm32f407/main.cpp.o
-LOAD build/arm/target/stm32f407/startup.c.o
+LOAD build/arm/hil/firmware/ahrs.cpp.o
+LOAD build/arm/hil/firmware/algo.cpp.o
+LOAD build/arm/hil/firmware/control.cpp.o
+LOAD build/arm/hil/firmware/kf.cpp.o
+LOAD build/arm/hil/firmware/mixer.cpp.o
+LOAD build/arm/hil/firmware/posest.cpp.o
+LOAD build/arm/hil/firmware/px1.cpp.o
+LOAD build/arm/hil/hil/hil_target.cpp.o
+LOAD build/arm/hil/target/stm32f407/startup.c.o
+LOAD build/arm/hil/hil/board_stm32f407.c.o
+LOAD build/arm/hil/hil/hil_entry.c.o
 LOAD /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libstdc++_nano.a
 LOAD /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a
 START GROUP
@@ -209,411 +217,426 @@ END GROUP
 
 .isr_vector     0x08000000       0x40
  *(.isr_vector)
- .isr_vector    0x08000000       0x40 build/arm/target/stm32f407/startup.c.o
+ .isr_vector    0x08000000       0x40 build/arm/hil/target/stm32f407/startup.c.o
                 0x08000000                g_vectors
 
-.text           0x08000040     0x3d98
+.text           0x08000040     0x3f5c
  *(.text .text.*)
  .text._ZNK3px14Vec34normEv
-                0x08000040       0x1c build/arm/firmware/ahrs.cpp.o
+                0x08000040       0x1c build/arm/hil/firmware/ahrs.cpp.o
                 0x08000040                px1::Vec3::norm() const
  .text._ZNK3px14Quat7toEulerEv
-                0x0800005c       0xbc build/arm/firmware/ahrs.cpp.o
+                0x0800005c       0xbc build/arm/hil/firmware/ahrs.cpp.o
                 0x0800005c                px1::Quat::toEuler() const
  .text._ZN3px14Ahrs6updateERKNS_11SensorFrameEfRNS_5StateE
-                0x08000118      0x394 build/arm/firmware/ahrs.cpp.o
+                0x08000118      0x394 build/arm/hil/firmware/ahrs.cpp.o
                 0x08000118                px1::Ahrs::update(px1::SensorFrame const&, float, px1::State&)
  .text._ZN3px113OccupancyGrid5clearEv
-                0x080004ac        0xa build/arm/firmware/algo.cpp.o
+                0x080004ac        0xa build/arm/hil/firmware/algo.cpp.o
                 0x080004ac                px1::OccupancyGrid::clear()
  .text._ZN3px113OccupancyGrid11setOccupiedEiiib
-                0x080004b6       0x3e build/arm/firmware/algo.cpp.o
+                0x080004b6       0x3e build/arm/hil/firmware/algo.cpp.o
                 0x080004b6                px1::OccupancyGrid::setOccupied(int, int, int, bool)
  .text._ZNK3px113OccupancyGrid8occupiedEiii
-                0x080004f4       0x2e build/arm/firmware/algo.cpp.o
+                0x080004f4       0x2e build/arm/hil/firmware/algo.cpp.o
                 0x080004f4                px1::OccupancyGrid::occupied(int, int, int) const
  .text._ZN3px113OccupancyGrid12worldToIndexEfffRiS1_S1_
-                0x08000522       0x76 build/arm/firmware/algo.cpp.o
+                0x08000522       0x76 build/arm/hil/firmware/algo.cpp.o
                 0x08000522                px1::OccupancyGrid::worldToIndex(float, float, float, int&, int&, int&)
  .text._ZN3px113OccupancyGrid12indexToWorldEiiiRfS1_S1_
-                0x08000598       0x5c build/arm/firmware/algo.cpp.o
+                0x08000598       0x5c build/arm/hil/firmware/algo.cpp.o
                 0x08000598                px1::OccupancyGrid::indexToWorld(int, int, int, float&, float&, float&)
  .text._ZN3px113OccupancyGrid6addBoxEfffffff
-                0x080005f4       0xea build/arm/firmware/algo.cpp.o
+                0x080005f4       0xea build/arm/hil/firmware/algo.cpp.o
                 0x080005f4                px1::OccupancyGrid::addBox(float, float, float, float, float, float, float)
  .text._ZNK3px113OccupancyGrid11lineOfSightEiiiiii
-                0x080006de      0x19a build/arm/firmware/algo.cpp.o
+                0x080006de      0x19a build/arm/hil/firmware/algo.cpp.o
                 0x080006de                px1::OccupancyGrid::lineOfSight(int, int, int, int, int, int) const
  .text._ZN3px17Planner10resetIndexEv
-                0x08000878       0x22 build/arm/firmware/algo.cpp.o
+                0x08000878       0x22 build/arm/hil/firmware/algo.cpp.o
                 0x08000878                px1::Planner::resetIndex()
  *fill*         0x0800089a        0x2 
  .text._ZNK3px17Planner4findEm
-                0x0800089c       0x40 build/arm/firmware/algo.cpp.o
+                0x0800089c       0x40 build/arm/hil/firmware/algo.cpp.o
                 0x0800089c                px1::Planner::find(unsigned long) const
  .text._ZN3px17Planner6insertEmt
-                0x080008dc       0x34 build/arm/firmware/algo.cpp.o
+                0x080008dc       0x34 build/arm/hil/firmware/algo.cpp.o
                 0x080008dc                px1::Planner::insert(unsigned long, unsigned short)
  .text._ZN3px17Planner8shortcutERKNS_13OccupancyGridERNS0_4PlanE
-                0x08000910      0x154 build/arm/firmware/algo.cpp.o
+                0x08000910      0x154 build/arm/hil/firmware/algo.cpp.o
                 0x08000910                px1::Planner::shortcut(px1::OccupancyGrid const&, px1::Planner::Plan&)
  .text._ZN3px17MinHeapILj4096EE4pushEft
-                0x08000a64       0x5a build/arm/firmware/algo.cpp.o
+                0x08000a64       0x5a build/arm/hil/firmware/algo.cpp.o
                 0x08000a64                px1::MinHeap<4096u>::push(float, unsigned short)
  .text._ZN3px17Planner4planERKNS_13OccupancyGridEffffffRNS0_4PlanE
-                0x08000abe      0x502 build/arm/firmware/algo.cpp.o
+                0x08000abe      0x502 build/arm/hil/firmware/algo.cpp.o
                 0x08000abe                px1::Planner::plan(px1::OccupancyGrid const&, float, float, float, float, float, float, px1::Planner::Plan&)
  .text._ZN3px13Pid4stepEff
-                0x08000fc0       0x90 build/arm/firmware/control.cpp.o
+                0x08000fc0       0x90 build/arm/hil/firmware/control.cpp.o
                 0x08000fc0                px1::Pid::step(float, float)
  .text._ZN3px110ControllerC2Ev
-                0x08001050      0x18c build/arm/firmware/control.cpp.o
+                0x08001050      0x18c build/arm/hil/firmware/control.cpp.o
                 0x08001050                px1::Controller::Controller()
                 0x08001050                px1::Controller::Controller()
  .text._ZN3px110Controller16scheduleForDelayEf
-                0x080011dc       0x90 build/arm/firmware/control.cpp.o
+                0x080011dc       0x90 build/arm/hil/firmware/control.cpp.o
                 0x080011dc                px1::Controller::scheduleForDelay(float)
  .text._ZN3px110Controller5resetEv
-                0x0800126c       0x80 build/arm/firmware/control.cpp.o
+                0x0800126c       0x80 build/arm/hil/firmware/control.cpp.o
                 0x0800126c                px1::Controller::reset()
  .text._ZN3px110Controller8positionERKNS_5StateENS_4Vec3Ef
-                0x080012ec      0x1f4 build/arm/firmware/control.cpp.o
+                0x080012ec      0x1f4 build/arm/hil/firmware/control.cpp.o
                 0x080012ec                px1::Controller::position(px1::State const&, px1::Vec3, float)
  .text._ZN3px110Controller8attitudeERKNS_5StateEff
-                0x080014e0       0x8c build/arm/firmware/control.cpp.o
+                0x080014e0       0x8c build/arm/hil/firmware/control.cpp.o
                 0x080014e0                px1::Controller::attitude(px1::State const&, float, float)
  .text._ZN3px110Controller4rateERKNS_5StateEf
-                0x0800156c       0x60 build/arm/firmware/control.cpp.o
+                0x0800156c       0x60 build/arm/hil/firmware/control.cpp.o
                 0x0800156c                px1::Controller::rate(px1::State const&, float)
  .text._ZN3px16Axis1D7predictEfff
-                0x080015cc       0x6e build/arm/firmware/kf.cpp.o
+                0x080015cc       0x6e build/arm/hil/firmware/kf.cpp.o
                 0x080015cc                px1::Axis1D::predict(float, float, float)
  *fill*         0x0800163a        0x2 
  .text._ZN3px16Axis1D6updateEffb
-                0x0800163c       0xc4 build/arm/firmware/kf.cpp.o
+                0x0800163c       0xc4 build/arm/hil/firmware/kf.cpp.o
                 0x0800163c                px1::Axis1D::update(float, float, bool)
  .text._ZN3px13Kf35resetEv
-                0x08001700       0x50 build/arm/firmware/kf.cpp.o
+                0x08001700       0x50 build/arm/hil/firmware/kf.cpp.o
                 0x08001700                px1::Kf3::reset()
  .text._ZN3px13Kf37predictERKNS_4Vec3ERKNS_4QuatEf
-                0x08001750      0x170 build/arm/firmware/kf.cpp.o
+                0x08001750      0x170 build/arm/hil/firmware/kf.cpp.o
                 0x08001750                px1::Kf3::predict(px1::Vec3 const&, px1::Quat const&, float)
  .text._ZN3px13Kf34fuseERKNS_4Vec3ES3_fff
-                0x080018c0      0x1b4 build/arm/firmware/kf.cpp.o
+                0x080018c0      0x1b4 build/arm/hil/firmware/kf.cpp.o
                 0x080018c0                px1::Kf3::fuse(px1::Vec3 const&, px1::Vec3 const&, float, float, float)
  .text._ZN3px15Mixer5solveEffff
-                0x08001a74      0x14c build/arm/firmware/mixer.cpp.o
+                0x08001a74      0x14c build/arm/hil/firmware/mixer.cpp.o
                 0x08001a74                px1::Mixer::solve(float, float, float, float)
  .text._ZN3px116FlightControllerC2Ev
-                0x08001bc0       0xac build/arm/firmware/px1.cpp.o
+                0x08001bc0       0xac build/arm/hil/firmware/px1.cpp.o
                 0x08001bc0                px1::FlightController::FlightController()
                 0x08001bc0                px1::FlightController::FlightController()
  .text._ZN3px116FlightController3armEv
-                0x08001c6c       0x2e build/arm/firmware/px1.cpp.o
+                0x08001c6c       0x2e build/arm/hil/firmware/px1.cpp.o
                 0x08001c6c                px1::FlightController::arm()
  .text._ZN3px116FlightController11setWaypointEffff
-                0x08001c9a       0x22 build/arm/firmware/px1.cpp.o
+                0x08001c9a       0x22 build/arm/hil/firmware/px1.cpp.o
                 0x08001c9a                px1::FlightController::setWaypoint(float, float, float, float)
  .text._ZN3px116FlightController11checkFaultsERKNS_11SensorFrameE
-                0x08001cbc      0x138 build/arm/firmware/px1.cpp.o
+                0x08001cbc      0x138 build/arm/hil/firmware/px1.cpp.o
                 0x08001cbc                px1::FlightController::checkFaults(px1::SensorFrame const&)
  .text._ZN3px116FlightController4tickERKNS_11SensorFrameE
-                0x08001df4      0x30c build/arm/firmware/px1.cpp.o
+                0x08001df4      0x30c build/arm/hil/firmware/px1.cpp.o
                 0x08001df4                px1::FlightController::tick(px1::SensorFrame const&)
- .text.startup.main
-                0x08002100      0x1c4 build/arm/target/stm32f407/main.cpp.o
-                0x08002100                main
- .text.startup._GLOBAL__sub_I_main
-                0x080022c4       0x30 build/arm/target/stm32f407/main.cpp.o
+ .text._ZL9px1_crc16PKhj
+                0x08002100       0x2e build/arm/hil/hil/hil_target.cpp.o
+ *fill*         0x0800212e        0x2 
+ .text.hil_main
+                0x08002130      0x224 build/arm/hil/hil/hil_target.cpp.o
+                0x08002130                hil_main
+ .text.startup._GLOBAL__sub_I_hil_main
+                0x08002354       0x30 build/arm/hil/hil/hil_target.cpp.o
  .text.Default_Handler
-                0x080022f4        0x2 build/arm/target/stm32f407/startup.c.o
-                0x080022f4                BusFault_Handler
-                0x080022f4                HardFault_Handler
-                0x080022f4                SysTick_Handler
-                0x080022f4                PendSV_Handler
-                0x080022f4                NMI_Handler
-                0x080022f4                UsageFault_Handler
-                0x080022f4                Default_Handler
-                0x080022f4                MemManage_Handler
-                0x080022f4                SVC_Handler
-                0x080022f4                DebugMon_Handler
- *fill*         0x080022f6        0x2 
+                0x08002384        0x2 build/arm/hil/target/stm32f407/startup.c.o
+                0x08002384                BusFault_Handler
+                0x08002384                HardFault_Handler
+                0x08002384                SysTick_Handler
+                0x08002384                PendSV_Handler
+                0x08002384                NMI_Handler
+                0x08002384                UsageFault_Handler
+                0x08002384                Default_Handler
+                0x08002384                MemManage_Handler
+                0x08002384                SVC_Handler
+                0x08002384                DebugMon_Handler
+ *fill*         0x08002386        0x2 
  .text.Reset_Handler
-                0x080022f8       0x90 build/arm/target/stm32f407/startup.c.o
-                0x080022f8                Reset_Handler
- .text.acosf    0x08002388       0x58 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_acos.o)
-                0x08002388                acosf
- .text.asinf    0x080023e0       0x58 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_asin.o)
-                0x080023e0                asinf
- .text.atan2f   0x08002438        0x4 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_atan2.o)
-                0x08002438                atan2f
- .text.sqrtf    0x0800243c       0x44 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_sqrt.o)
-                0x0800243c                sqrtf
- .text.cosf     0x08002480       0x70 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_cos.o)
-                0x08002480                cosf
- .text.fabsf    0x080024f0       0x10 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fabs.o)
-                0x080024f0                fabsf
- .text.nanf     0x08002500        0xc /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_nan.o)
-                0x08002500                nanf
- .text.sinf     0x0800250c       0x74 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_sin.o)
-                0x0800250c                sinf
+                0x08002388       0x90 build/arm/hil/target/stm32f407/startup.c.o
+                0x08002388                Reset_Handler
+ .text.hil_uart_init
+                0x08002418       0xec build/arm/hil/hil/board_stm32f407.c.o
+                0x08002418                hil_uart_init
+ .text.hil_uart_read
+                0x08002504       0x24 build/arm/hil/hil/board_stm32f407.c.o
+                0x08002504                hil_uart_read
+ .text.hil_uart_write
+                0x08002528       0x1e build/arm/hil/hil/board_stm32f407.c.o
+                0x08002528                hil_uart_write
+ *fill*         0x08002546        0x2 
+ .text.hil_cycles
+                0x08002548        0xc build/arm/hil/hil/board_stm32f407.c.o
+                0x08002548                hil_cycles
+ .text.startup.main
+                0x08002554        0x4 build/arm/hil/hil/hil_entry.c.o
+                0x08002554                main
+ .text.acosf    0x08002558       0x58 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_acos.o)
+                0x08002558                acosf
+ .text.asinf    0x080025b0       0x58 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_asin.o)
+                0x080025b0                asinf
+ .text.atan2f   0x08002608        0x4 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_atan2.o)
+                0x08002608                atan2f
+ .text.sqrtf    0x0800260c       0x44 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_sqrt.o)
+                0x0800260c                sqrtf
+ .text.cosf     0x08002650       0x70 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_cos.o)
+                0x08002650                cosf
+ .text.fabsf    0x080026c0       0x10 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fabs.o)
+                0x080026c0                fabsf
+ .text.nanf     0x080026d0        0xc /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_nan.o)
+                0x080026d0                nanf
+ .text.sinf     0x080026dc       0x74 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_sin.o)
+                0x080026dc                sinf
  .text.__kernel_cosf
-                0x08002580      0x104 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_cos.o)
-                0x08002580                __kernel_cosf
+                0x08002750      0x104 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_cos.o)
+                0x08002750                __kernel_cosf
  .text.__kernel_sinf
-                0x08002684       0x90 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_sin.o)
-                0x08002684                __kernel_sinf
+                0x08002854       0x90 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_sin.o)
+                0x08002854                __kernel_sinf
  .text.__ieee754_acosf
-                0x08002714      0x248 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_acos.o)
-                0x08002714                __ieee754_acosf
+                0x080028e4      0x248 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_acos.o)
+                0x080028e4                __ieee754_acosf
  .text.__ieee754_asinf
-                0x0800295c      0x1f4 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_asin.o)
-                0x0800295c                __ieee754_asinf
+                0x08002b2c      0x1f4 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_asin.o)
+                0x08002b2c                __ieee754_asinf
  .text.__ieee754_atan2f
-                0x08002b50      0x14c /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_atan2.o)
-                0x08002b50                __ieee754_atan2f
+                0x08002d20      0x14c /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_atan2.o)
+                0x08002d20                __ieee754_atan2f
  .text.__ieee754_sqrtf
-                0x08002c9c        0x8 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_sqrt.o)
-                0x08002c9c                __ieee754_sqrtf
- .text.ceilf    0x08002ca4       0x94 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_ceil.o)
-                0x08002ca4                ceilf
- .text.floorf   0x08002d38       0x94 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_floor.o)
-                0x08002d38                floorf
+                0x08002e6c        0x8 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_sqrt.o)
+                0x08002e6c                __ieee754_sqrtf
+ .text.ceilf    0x08002e74       0x94 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_ceil.o)
+                0x08002e74                ceilf
+ .text.floorf   0x08002f08       0x94 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_floor.o)
+                0x08002f08                floorf
  .text.__ieee754_rem_pio2f
-                0x08002dcc      0x26c /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_rem_pio2.o)
-                0x08002dcc                __ieee754_rem_pio2f
- .text.atanf    0x08003038      0x1a4 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_atan.o)
-                0x08003038                atanf
+                0x08002f9c      0x26c /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_rem_pio2.o)
+                0x08002f9c                __ieee754_rem_pio2f
+ .text.atanf    0x08003208      0x1a4 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_atan.o)
+                0x08003208                atanf
  .text.__kernel_rem_pio2f
-                0x080031dc      0x68c /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_rem_pio2.o)
-                0x080031dc                __kernel_rem_pio2f
- .text.scalbnf  0x08003868       0xdc /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_scalbn.o)
-                0x08003868                scalbnf
- .text.memset   0x08003944       0x10 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memset.o)
-                0x08003944                memset
- .text.__errno  0x08003954        0xc /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-errno.o)
-                0x08003954                __errno
- .text.memcpy   0x08003960       0x1c /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memcpy-stub.o)
-                0x08003960                memcpy
+                0x080033ac      0x68c /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_rem_pio2.o)
+                0x080033ac                __kernel_rem_pio2f
+ .text.scalbnf  0x08003a38       0xdc /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_scalbn.o)
+                0x08003a38                scalbnf
+ .text.memset   0x08003b14       0x10 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memset.o)
+                0x08003b14                memset
+ .text.__errno  0x08003b24        0xc /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-errno.o)
+                0x08003b24                __errno
+ .text.memcpy   0x08003b30       0x1c /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memcpy-stub.o)
+                0x08003b30                memcpy
  *(.rodata .rodata.*)
- .rodata        0x0800397c       0x14 build/arm/firmware/kf.cpp.o
+ .rodata        0x08003b4c       0x14 build/arm/hil/firmware/kf.cpp.o
  .rodata._ZN3px15Mixer4kYawE
-                0x08003990       0x10 build/arm/firmware/mixer.cpp.o
-                0x08003990                px1::Mixer::kYaw
+                0x08003b60       0x10 build/arm/hil/firmware/mixer.cpp.o
+                0x08003b60                px1::Mixer::kYaw
  .rodata._ZN3px15Mixer6kPitchE
-                0x080039a0       0x10 build/arm/firmware/mixer.cpp.o
-                0x080039a0                px1::Mixer::kPitch
+                0x08003b70       0x10 build/arm/hil/firmware/mixer.cpp.o
+                0x08003b70                px1::Mixer::kPitch
  .rodata._ZN3px15Mixer5kRollE
-                0x080039b0       0x10 build/arm/firmware/mixer.cpp.o
-                0x080039b0                px1::Mixer::kRoll
- .rodata        0x080039c0        0xc build/arm/target/stm32f407/main.cpp.o
+                0x08003b80       0x10 build/arm/hil/firmware/mixer.cpp.o
+                0x08003b80                px1::Mixer::kRoll
  .rodata.acosf.str1.4
-                0x080039cc        0x1 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_acos.o)
+                0x08003b90        0x1 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_acos.o)
  .rodata.asinf.str1.4
-                0x080039cd        0x1 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_asin.o)
- *fill*         0x080039cd        0x3 
+                0x08003b91        0x1 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_asin.o)
+ *fill*         0x08003b91        0x3 
  .rodata.CSWTCH.9
-                0x080039d0        0xc /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_atan2.o)
+                0x08003b94        0xc /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_atan2.o)
  .rodata.CSWTCH.8
-                0x080039dc        0xc /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_atan2.o)
+                0x08003ba0        0xc /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_atan2.o)
  .rodata.npio2_hw
-                0x080039e8       0x80 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_rem_pio2.o)
+                0x08003bac       0x80 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_rem_pio2.o)
  .rodata.two_over_pi
-                0x08003a68      0x318 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_rem_pio2.o)
+                0x08003c2c      0x318 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_rem_pio2.o)
  .rodata.atanlo
-                0x08003d80       0x10 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_atan.o)
+                0x08003f44       0x10 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_atan.o)
  .rodata.atanhi
-                0x08003d90       0x10 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_atan.o)
- .rodata.PIo2   0x08003da0       0x2c /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_rem_pio2.o)
+                0x08003f54       0x10 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_atan.o)
+ .rodata.PIo2   0x08003f64       0x2c /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_rem_pio2.o)
  .rodata.init_jk
-                0x08003dcc        0xc /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_rem_pio2.o)
+                0x08003f90        0xc /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_rem_pio2.o)
  *(.glue_7)
- .glue_7        0x08003dd8        0x0 linker stubs
+ .glue_7        0x08003f9c        0x0 linker stubs
  *(.glue_7t)
- .glue_7t       0x08003dd8        0x0 linker stubs
+ .glue_7t       0x08003f9c        0x0 linker stubs
  *(.eh_frame)
-                0x08003dd8                        . = ALIGN (0x4)
+                0x08003f9c                        . = ALIGN (0x4)
  *(.init)
  *(.fini)
 
-.vfp11_veneer   0x08003dd8        0x0
- .vfp11_veneer  0x08003dd8        0x0 linker stubs
+.vfp11_veneer   0x08003f9c        0x0
+ .vfp11_veneer  0x08003f9c        0x0 linker stubs
 
-.v4_bx          0x08003dd8        0x0
- .v4_bx         0x08003dd8        0x0 linker stubs
+.v4_bx          0x08003f9c        0x0
+ .v4_bx         0x08003f9c        0x0 linker stubs
 
-.iplt           0x08003dd8        0x0
- .iplt          0x08003dd8        0x0 build/arm/firmware/ahrs.cpp.o
+.iplt           0x08003f9c        0x0
+ .iplt          0x08003f9c        0x0 build/arm/hil/firmware/ahrs.cpp.o
 
-.rel.dyn        0x08003dd8        0x0
- .rel.iplt      0x08003dd8        0x0 build/arm/firmware/ahrs.cpp.o
+.rel.dyn        0x08003f9c        0x0
+ .rel.iplt      0x08003f9c        0x0 build/arm/hil/firmware/ahrs.cpp.o
 
-.preinit_array  0x08003dd8        0x0
+.preinit_array  0x08003f9c        0x0
                 [!provide]                        PROVIDE (__preinit_array_start = .)
  *(.preinit_array*)
                 [!provide]                        PROVIDE (__preinit_array_end = .)
 
-.init_array     0x08003dd8        0x4
+.init_array     0x08003f9c        0x4
                 [!provide]                        PROVIDE (__init_array_start = .)
  *(SORT_BY_NAME(.init_array.*))
  *(.init_array*)
- .init_array    0x08003dd8        0x4 build/arm/target/stm32f407/main.cpp.o
+ .init_array    0x08003f9c        0x4 build/arm/hil/hil/hil_target.cpp.o
                 [!provide]                        PROVIDE (__init_array_end = .)
 
-.fini_array     0x08003ddc        0x0
+.fini_array     0x08003fa0        0x0
                 [!provide]                        PROVIDE (__fini_array_start = .)
  *(SORT_BY_NAME(.fini_array.*))
  *(.fini_array*)
                 [!provide]                        PROVIDE (__fini_array_end = .)
-                0x08003ddc                        _sidata = LOADADDR (.data)
+                0x08003fa0                        _sidata = LOADADDR (.data)
 
-.data           0x20000000      0x664 load address 0x08003ddc
+.data           0x20000000      0x660 load address 0x08003fa0
                 0x20000000                        . = ALIGN (0x4)
                 0x20000000                        _sdata = .
  *(.data .data.*)
- .data._ZN12_GLOBAL__N_113g_plan_statusE
-                0x20000000        0x4 build/arm/target/stm32f407/main.cpp.o
  .data._ZN12_GLOBAL__N_16g_planE
-                0x20000004      0x610 build/arm/target/stm32f407/main.cpp.o
+                0x20000000      0x610 build/arm/hil/hil/hil_target.cpp.o
  .data._impure_ptr
-                0x20000614        0x4 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-impure.o)
-                0x20000614                _impure_ptr
+                0x20000610        0x4 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-impure.o)
+                0x20000610                _impure_ptr
  .data._impure_data
-                0x20000618       0x4c /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-impure.o)
-                0x20000618                _impure_data
-                0x20000664                        . = ALIGN (0x4)
-                0x20000664                        _edata = .
+                0x20000614       0x4c /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-impure.o)
+                0x20000614                _impure_data
+                0x20000660                        . = ALIGN (0x4)
+                0x20000660                        _edata = .
 
-.igot.plt       0x20000664        0x0 load address 0x08004440
- .igot.plt      0x20000664        0x0 build/arm/firmware/ahrs.cpp.o
+.igot.plt       0x20000660        0x0 load address 0x08004600
+ .igot.plt      0x20000660        0x0 build/arm/hil/firmware/ahrs.cpp.o
 
-.bss            0x20000664    0x1be84 load address 0x08004440
-                0x20000664                        . = ALIGN (0x4)
-                0x20000664                        _sbss = .
-                0x20000664                        __bss_start__ = _sbss
+.bss            0x20000660    0x1bed4 load address 0x08004600
+                0x20000660                        . = ALIGN (0x4)
+                0x20000660                        _sbss = .
+                0x20000660                        __bss_start__ = _sbss
  *(.bss .bss.*)
- .bss._ZN12_GLOBAL__N_16g_modeE
-                0x20000664        0x1 build/arm/target/stm32f407/main.cpp.o
- *fill*         0x20000665        0x3 
- .bss._ZN12_GLOBAL__N_18g_thrustE
-                0x20000668       0x10 build/arm/target/stm32f407/main.cpp.o
- .bss._ZN12_GLOBAL__N_17g_ticksE
-                0x20000678        0x4 build/arm/target/stm32f407/main.cpp.o
- .bss._ZN12_GLOBAL__N_114g_cycles_worstE
-                0x2000067c        0x4 build/arm/target/stm32f407/main.cpp.o
- .bss._ZN12_GLOBAL__N_113g_cycles_lastE
-                0x20000680        0x4 build/arm/target/stm32f407/main.cpp.o
- .bss._ZN12_GLOBAL__N_113g_plan_cyclesE
-                0x20000684        0x4 build/arm/target/stm32f407/main.cpp.o
+ .bss._ZN12_GLOBAL__N_14g_txE
+                0x20000660       0x1e build/arm/hil/hil/hil_target.cpp.o
+ .bss._ZN12_GLOBAL__N_14g_rxE
+                0x2000067e       0x53 build/arm/hil/hil/hil_target.cpp.o
+ *fill*         0x200006d1        0x3 
  .bss._ZN12_GLOBAL__N_19g_plannerE
-                0x20000688    0x18008 build/arm/target/stm32f407/main.cpp.o
+                0x200006d4    0x18008 build/arm/hil/hil/hil_target.cpp.o
  .bss._ZN12_GLOBAL__N_16g_gridE
-                0x20018690     0x2000 build/arm/target/stm32f407/main.cpp.o
+                0x200186dc     0x2000 build/arm/hil/hil/hil_target.cpp.o
  .bss._ZN12_GLOBAL__N_14g_fcE
-                0x2001a690     0x1e58 build/arm/target/stm32f407/main.cpp.o
+                0x2001a6dc     0x1e58 build/arm/hil/hil/hil_target.cpp.o
  *(COMMON)
-                0x2001c4e8                        . = ALIGN (0x4)
-                0x2001c4e8                        _ebss = .
-                0x2001c4e8                        __bss_end__ = _ebss
+                0x2001c534                        . = ALIGN (0x4)
+                0x2001c534                        _ebss = .
+                0x2001c534                        __bss_end__ = _ebss
 
-._stack_guard   0x2001c4e8      0x400 load address 0x08004440
-                0x2001c4e8                        . = ALIGN (0x8)
-                0x2001c4e8                        _guard_start = .
-                0x2001c8e8                        . = (. + 0x400)
- *fill*         0x2001c4e8      0x400 
-                0x2001c8e8                        _guard_end = .
+._stack_guard   0x2001c534      0x404 load address 0x08004600
+                0x2001c538                        . = ALIGN (0x8)
+ *fill*         0x2001c534        0x4 
+                0x2001c538                        _guard_start = .
+                0x2001c938                        . = (. + 0x400)
+ *fill*         0x2001c538      0x400 
+                0x2001c938                        _guard_end = .
 
-._stack         0x2001c8e8     0x2000 load address 0x08004440
-                0x2001c8e8                        . = ALIGN (0x8)
-                0x2001e8e8                        . = (. + _stack_size)
- *fill*         0x2001c8e8     0x2000 
-                0x2001e8e8                        . = ALIGN (0x8)
+._stack         0x2001c938     0x2000 load address 0x08004600
+                0x2001c938                        . = ALIGN (0x8)
+                0x2001e938                        . = (. + _stack_size)
+ *fill*         0x2001c938     0x2000 
+                0x2001e938                        . = ALIGN (0x8)
                 0x20020000                        _estack = (ORIGIN (SRAM) + LENGTH (SRAM))
                 0x00000001                        ASSERT ((((_ebss + 0x400) + _stack_size) <= (ORIGIN (SRAM) + LENGTH (SRAM))), SRAM overflow: .bss plus stack guard plus stack exceeds 128K)
 
 /DISCARD/
  *(.ARM.exidx*)
  *(.ARM.extab*)
-OUTPUT(build/arm/px1.elf elf32-littlearm)
+OUTPUT(build/arm/px1_hil.elf elf32-littlearm)
 LOAD linker stubs
 
 .comment        0x00000000       0x46
- .comment       0x00000000       0x46 build/arm/firmware/ahrs.cpp.o
+ .comment       0x00000000       0x46 build/arm/hil/firmware/ahrs.cpp.o
                                  0x47 (size before relaxing)
- .comment       0x00000046       0x47 build/arm/firmware/algo.cpp.o
- .comment       0x00000046       0x47 build/arm/firmware/control.cpp.o
- .comment       0x00000046       0x47 build/arm/firmware/kf.cpp.o
- .comment       0x00000046       0x47 build/arm/firmware/mixer.cpp.o
- .comment       0x00000046       0x47 build/arm/firmware/px1.cpp.o
- .comment       0x00000046       0x47 build/arm/target/stm32f407/main.cpp.o
- .comment       0x00000046       0x47 build/arm/target/stm32f407/startup.c.o
+ .comment       0x00000046       0x47 build/arm/hil/firmware/algo.cpp.o
+ .comment       0x00000046       0x47 build/arm/hil/firmware/control.cpp.o
+ .comment       0x00000046       0x47 build/arm/hil/firmware/kf.cpp.o
+ .comment       0x00000046       0x47 build/arm/hil/firmware/mixer.cpp.o
+ .comment       0x00000046       0x47 build/arm/hil/firmware/px1.cpp.o
+ .comment       0x00000046       0x47 build/arm/hil/hil/hil_target.cpp.o
+ .comment       0x00000046       0x47 build/arm/hil/target/stm32f407/startup.c.o
+ .comment       0x00000046       0x47 build/arm/hil/hil/board_stm32f407.c.o
+ .comment       0x00000046       0x47 build/arm/hil/hil/hil_entry.c.o
 
 .ARM.attributes
                 0x00000000       0x34
  .ARM.attributes
-                0x00000000       0x34 build/arm/firmware/ahrs.cpp.o
+                0x00000000       0x34 build/arm/hil/firmware/ahrs.cpp.o
  .ARM.attributes
-                0x00000034       0x34 build/arm/firmware/algo.cpp.o
+                0x00000034       0x34 build/arm/hil/firmware/algo.cpp.o
  .ARM.attributes
-                0x00000068       0x34 build/arm/firmware/control.cpp.o
+                0x00000068       0x34 build/arm/hil/firmware/control.cpp.o
  .ARM.attributes
-                0x0000009c       0x34 build/arm/firmware/kf.cpp.o
+                0x0000009c       0x34 build/arm/hil/firmware/kf.cpp.o
  .ARM.attributes
-                0x000000d0       0x34 build/arm/firmware/mixer.cpp.o
+                0x000000d0       0x34 build/arm/hil/firmware/mixer.cpp.o
  .ARM.attributes
-                0x00000104       0x34 build/arm/firmware/px1.cpp.o
+                0x00000104       0x34 build/arm/hil/firmware/px1.cpp.o
  .ARM.attributes
-                0x00000138       0x34 build/arm/target/stm32f407/main.cpp.o
+                0x00000138       0x34 build/arm/hil/hil/hil_target.cpp.o
  .ARM.attributes
-                0x0000016c       0x34 build/arm/target/stm32f407/startup.c.o
+                0x0000016c       0x34 build/arm/hil/target/stm32f407/startup.c.o
  .ARM.attributes
-                0x000001a0       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_acos.o)
+                0x000001a0       0x34 build/arm/hil/hil/board_stm32f407.c.o
  .ARM.attributes
-                0x000001d4       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_asin.o)
+                0x000001d4       0x34 build/arm/hil/hil/hil_entry.c.o
  .ARM.attributes
-                0x00000208       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_atan2.o)
+                0x00000208       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_acos.o)
  .ARM.attributes
-                0x0000023c       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_sqrt.o)
+                0x0000023c       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_asin.o)
  .ARM.attributes
-                0x00000270       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_cos.o)
+                0x00000270       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_atan2.o)
  .ARM.attributes
-                0x000002a4       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fabs.o)
+                0x000002a4       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_sqrt.o)
  .ARM.attributes
-                0x000002d8       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_nan.o)
+                0x000002d8       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_cos.o)
  .ARM.attributes
-                0x0000030c       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_sin.o)
+                0x0000030c       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_fabs.o)
  .ARM.attributes
-                0x00000340       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_cos.o)
+                0x00000340       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_nan.o)
  .ARM.attributes
-                0x00000374       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_sin.o)
+                0x00000374       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_sin.o)
  .ARM.attributes
-                0x000003a8       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_acos.o)
+                0x000003a8       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_cos.o)
  .ARM.attributes
-                0x000003dc       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_asin.o)
+                0x000003dc       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_sin.o)
  .ARM.attributes
-                0x00000410       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_atan2.o)
+                0x00000410       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_acos.o)
  .ARM.attributes
-                0x00000444       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_sqrt.o)
+                0x00000444       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_asin.o)
  .ARM.attributes
-                0x00000478       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_ceil.o)
+                0x00000478       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_atan2.o)
  .ARM.attributes
-                0x000004ac       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_floor.o)
+                0x000004ac       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_sqrt.o)
  .ARM.attributes
-                0x000004e0       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_rem_pio2.o)
+                0x000004e0       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_ceil.o)
  .ARM.attributes
-                0x00000514       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_atan.o)
+                0x00000514       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_floor.o)
  .ARM.attributes
-                0x00000548       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_rem_pio2.o)
+                0x00000548       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-ef_rem_pio2.o)
  .ARM.attributes
-                0x0000057c       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_scalbn.o)
+                0x0000057c       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_atan.o)
  .ARM.attributes
-                0x000005b0       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memset.o)
+                0x000005b0       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-kf_rem_pio2.o)
  .ARM.attributes
-                0x000005e4       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-errno.o)
+                0x000005e4       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-sf_scalbn.o)
  .ARM.attributes
-                0x00000618       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-impure.o)
+                0x00000618       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memset.o)
  .ARM.attributes
-                0x0000064c       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memcpy-stub.o)
+                0x0000064c       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-errno.o)
+ .ARM.attributes
+                0x00000680       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-impure.o)
+ .ARM.attributes
+                0x000006b4       0x34 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libc_nano.a(libc_a-memcpy-stub.o)
 
 .debug_frame    0x00000000      0x4a8
  .debug_frame   0x00000000       0x48 /Users/karishmapremnath/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard/libm.a(libm_a-wf_acos.o)

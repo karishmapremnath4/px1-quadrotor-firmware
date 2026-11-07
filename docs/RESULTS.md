@@ -1209,3 +1209,54 @@ That prints real cycles per tick. Everything above it is already tested.
 Neither is present - no serial device is attached, and no ESP-IDF, PlatformIO,
 arduino-cli, openocd or st-flash is installed. The ARM cross-compiler is, so
 an STM32 board is the shorter path from here than an ESP32.
+
+## Board hooks written, image built, nothing flashed
+
+The four porting hooks are implemented for an STM32F407VG in
+`hil/board_stm32f407.c`: HSE 8 MHz through the PLL to 168 MHz, USART2 on
+PA2/PA3 at AF7, blocking byte read and write, and `DWT_CYCCNT` for the cycle
+count.
+
+`make -f Makefile.arm hil` builds the complete image:
+
+| | | |
+|---|---|---|
+| FLASH | 17,920 B of 1,048,576 | 1.71% |
+| SRAM | 125,244 B of 131,072 | 95.6% |
+
+**This code has never executed.** It is written from RM0090 against a board
+that does not exist yet. Every register value is traceable to the reference
+manual, and none of it is verified. Two things are already flagged in the
+source as the likely first problems:
+
+- **Baud rate error.** At 168 MHz, APB1 is 42 MHz, so 921,600 baud gives
+  USARTDIV 2.848 and a 0.6% error. That is inside what a UART tolerates but
+  not comfortably; 460,800 divides to 5.697 for a 0.03% error and is the safer
+  first bring-up.
+- **Flash wait states before the clock, not after.** 168 MHz at 3.3 V needs
+  five wait states, and raising the clock first is a hang rather than an
+  error. The ordering in `clock_168mhz` is deliberate.
+
+## State of the HIL work
+
+| | |
+|---|---|
+| Protocol, framing, CRC | written, validated over pipes, 2,000 frames clean |
+| Target loop | written, compiles for host and Cortex-M4 |
+| Host side | written, flies the model through the link, 12,000 frames |
+| Board hooks | **written, compile, never executed** |
+| Firmware image | **links, fits, never flashed** |
+| A board | **does not exist** |
+
+Everything that can be done without hardware is done. What remains is to
+connect an STM32F407G-DISC1, install a flashing tool (`st-flash` or
+`openocd`), and run:
+
+```
+make -f Makefile.arm hil
+st-flash write build/arm/px1_hil.bin 0x8000000
+python3 hil/run_hil.py --port /dev/cu.usbmodemXXXX
+```
+
+The last line prints real cycles per tick. Until it does, every timing figure
+in this document is host-measured and scaled.

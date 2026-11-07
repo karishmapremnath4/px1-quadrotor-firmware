@@ -1,0 +1,4 @@
+hil/board_stm32f407.c:69:6:hil_uart_init	0	static
+hil/board_stm32f407.c:93:5:hil_uart_read	8	static
+hil/board_stm32f407.c:102:6:hil_uart_write	0	static
+hil/board_stm32f407.c:110:10:hil_cycles	0	static

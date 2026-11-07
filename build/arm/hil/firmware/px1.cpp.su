@@ -1,0 +1,5 @@
+firmware/px1.cpp:4:1:px1::FlightController::FlightController()	16	static
+firmware/px1.cpp:6:6:void px1::FlightController::arm()	8	static
+firmware/px1.cpp:19:6:void px1::FlightController::setWaypoint(float, float, float, float)	0	static
+firmware/px1.cpp:26:6:void px1::FlightController::checkFaults(const px1::SensorFrame&)	24	static
+firmware/px1.cpp:56:33:const px1::FlightController::Output& px1::FlightController::tick(const px1::SensorFrame&)	56	static

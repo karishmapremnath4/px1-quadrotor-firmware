@@ -1,0 +1,7 @@
+firmware/control.cpp:4:7:float px1::Pid::step(float, float)	0	static
+firmware/control.cpp:21:1:px1::Controller::Controller()	20	static
+firmware/control.cpp:42:6:void px1::Controller::scheduleForDelay(float)	0	static
+firmware/control.cpp:57:6:void px1::Controller::reset()	0	static
+firmware/control.cpp:65:6:void px1::Controller::position(const px1::State&, px1::Vec3, float)	72	static
+firmware/control.cpp:110:6:void px1::Controller::attitude(const px1::State&, float, float)	8	static
+firmware/control.cpp:120:15:px1::Mixer::Result px1::Controller::rate(const px1::State&, float)	8	static

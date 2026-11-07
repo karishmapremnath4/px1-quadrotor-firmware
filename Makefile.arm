@@ -46,6 +46,29 @@ OBJS     := $(patsubst %,$(BUILD)/%.o,$(SRCS_CXX) $(SRCS_C))
 
 all: $(TARGET).elf size
 
+# ---- hardware-in-the-loop image ----
+# Same firmware, but the target loop is hil_target.cpp (framed link to the
+# host) instead of target/stm32f407/main.cpp (synthetic sensor frames).
+HIL_TARGET := $(BUILD)/px1_hil
+HIL_SRCS_CXX := $(filter-out firmware/capi.cpp,$(wildcard firmware/*.cpp)) hil/hil_target.cpp
+HIL_SRCS_C   := target/stm32f407/startup.c hil/board_stm32f407.c hil/hil_entry.c
+HIL_OBJS     := $(patsubst %,$(BUILD)/hil/%.o,$(HIL_SRCS_CXX) $(HIL_SRCS_C))
+
+hil: $(HIL_TARGET).elf
+	@$(SIZE) $(HIL_TARGET).elf
+
+$(BUILD)/hil/%.cpp.o: %.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+$(BUILD)/hil/%.c.o: %.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(HIL_TARGET).elf: $(HIL_OBJS)
+	$(CXX) $(HIL_OBJS) $(LDFLAGS) -o $@
+	$(OBJCOPY) -O binary $@ $(HIL_TARGET).bin
+
 $(BUILD)/%.cpp.o: %.cpp
 	@mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
@@ -64,6 +87,6 @@ size: $(TARGET).elf
 clean:
 	rm -rf $(BUILD)
 
--include $(OBJS:.o=.d)
+-include $(OBJS:.o=.d) $(HIL_OBJS:.o=.d)
 
-.PHONY: all size clean
+.PHONY: all hil size clean
