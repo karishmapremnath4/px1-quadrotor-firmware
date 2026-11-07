@@ -1031,3 +1031,98 @@ have been done first.
 The lesson is specific and worth keeping: **measure the plant before
 compensating for it.** Two estimators, roughly 400 lines, were written to
 compensate for a damping ratio that was 0.30 instead of 0.70.
+
+---
+
+# Part 9 - It does not fit, and then it does
+
+The firmware was cross-compiled for an STM32F407VG with a hand-written linker
+script and startup (`target/stm32f407/`), GCC 14.3 for Cortex-M4F,
+`-Os -fno-exceptions -fno-rtti -fno-threadsafe-statics --gc-sections`.
+
+## First attempt: SRAM overflowed by 34,136 bytes
+
+The link failed. Measuring every static object:
+
+| object | size |
+|---|---|
+| **Planner** (node pool + hash + heap) | **131,088 B (128.0 KB)** |
+| of which `MinHeap<kMaxNodes*2>` | **65,544 B (64.0 KB)** |
+| FlightController | 15,048 B |
+| of which PosEstimator | 7,280 B |
+| of which Kf3 | 7,276 B |
+| OccupancyGrid | 8,192 B |
+| Planner::Plan | 1,552 B |
+| **total** | **155,880 B (152.2 KB) of 128 KB** |
+
+The planner alone was the entire SRAM of the part, and half of the planner was
+a priority queue sized at twice the node pool for no measured reason.
+
+**This is what a cross-compile is for.** Every host test passed. The host has
+gigabytes; nothing in simulation can notice that a design does not fit a part.
+
+## Two fixes, both justified by earlier measurements
+
+**The heap was sized at `kMaxNodes * 2`.** It holds at most one entry per
+generated node plus re-pushes on cost improvement, and the measured worst case
+(serpentine maze, Part 4) generated 2,235 against a 4,096 pool. Resized to
+`kMaxNodes`: **32 KB saved**. Overflow is still bounded - `push()` returns
+false and the plan reports `HeapExhausted` rather than corrupting memory.
+
+**The complementary filter was dead weight.** It is disabled by default and
+measured worse than the raw measurement on every sensor (Part 4), and its
+history buffer costs 7.1 KB. It is now behind `PX1_WITH_POSEST`, kept for host
+A/B comparison and not built into the target: **7.1 KB saved**.
+
+## Target footprint
+
+| | | |
+|---|---|---|
+| FLASH | **15,836 B** of 1,048,576 | **1.51%** |
+| SRAM | **125,160 B** of 131,072 | **95.5%** |
+| free SRAM | 5,912 B | |
+| Deepest stack frame | 1,640 B, `Planner::shortcut` | its 128-waypoint local |
+| Dynamic allocation in the binary | **none** | verified with `nm`, `_sbrk` stubbed to fail |
+
+Sections: `.text` 15,768 B, `.bss` 114,308 B, `.data` 1,636 B,
+`._stack` 8,192 B, `._stack_guard` 1,024 B, `.isr_vector` 64 B.
+
+**Flash is not the constraint; RAM is, by a factor of sixty.** The firmware
+uses 1.5% of the available flash and 95.5% of the available SRAM, and all of
+that imbalance is the A* node pool. A linker `ASSERT` now fails the build
+rather than letting a future change discover this at runtime.
+
+95.5% is uncomfortably tight and is stated as such. Any additional buffer -
+a DMA sensor ring, a telemetry queue - does not fit without reducing the
+planner, which Part 4 showed cannot shrink below 4,096 nodes and still plan
+around a single obstacle on this map. The honest conclusion is that **this
+firmware wants a part with more SRAM, not more flash**, and the F407 is a
+marginal fit rather than a comfortable one.
+
+## Regression
+
+| | |
+|---|---|
+| Unit tests | 474 checks, 0 failures |
+| perfect / VIO / optical flow / GPS | 16 / 22 / 36 / 538 mm, all unchanged |
+| Planner, empty map | Ok, 25 expanded, 372 generated |
+| Planner, wall with gap | Ok, 1,249 expanded, 2,235 generated |
+| Planner, serpentine maze | PoolExhausted - unchanged, still beyond this part |
+
+## Bug 10: the Makefile had no header dependencies
+
+After editing two headers the link failed with a byte-identical overflow. The
+Makefile listed no header prerequisites, so changing a `.hpp` relinked stale
+objects and the size figures described the previous build. Fixed with
+`-MMD -MP` and `-include $(OBJS:.o=.d)`.
+
+This is the third silent no-op in this project - after the `cd` short-circuit
+and the string substitution that matched nothing. All three produced
+*plausible* output that was simply from the wrong inputs.
+
+## What GCC caught that clang did not
+
+`-Werror=misleading-indentation` rejected three lines of the form
+`if (a) x; if (b) y;` where the second statement reads as though guarded by
+the first. Clang had compiled them silently for the whole project. Building
+for a second toolchain is worth doing for this alone.

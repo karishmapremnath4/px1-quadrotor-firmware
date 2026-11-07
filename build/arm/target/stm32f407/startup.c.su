@@ -1,0 +1,12 @@
+target/stm32f407/startup.c:19:6:Default_Handler	0	static
+target/stm32f407/startup.c:21:6:Reset_Handler	8	static
+target/stm32f407/startup.c:63:7:_sbrk	0	static
+target/stm32f407/startup.c:64:5:_write	0	static
+target/stm32f407/startup.c:65:5:_close	0	static
+target/stm32f407/startup.c:66:5:_lseek	0	static
+target/stm32f407/startup.c:67:5:_read	0	static
+target/stm32f407/startup.c:68:5:_fstat	0	static
+target/stm32f407/startup.c:69:5:_isatty	0	static
+target/stm32f407/startup.c:70:6:_exit	0	static
+target/stm32f407/startup.c:71:5:_kill	0	static
+target/stm32f407/startup.c:72:5:_getpid	0	static

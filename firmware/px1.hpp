@@ -12,7 +12,14 @@
 #include <cstdint>
 #include <cmath>
 #include "types.hpp"
+// The complementary position filter is kept for reference but is not built
+// into the target: it is disabled by default and measured worse than using
+// the raw measurement on every sensor (docs/RESULTS.md Part 4), and its
+// history buffer costs 7.1 KB of a 128 KB part. Define PX1_WITH_POSEST to
+// compile it back in for host A/B comparison.
+#ifdef PX1_WITH_POSEST
 #include "posest.hpp"
+#endif
 #include "kf.hpp"
 
 namespace px1 {
@@ -173,7 +180,9 @@ public:
     const State&  state() const { return st_; }
     const Controller& controller() const { return ctl_; }   // instrumentation only
     Controller& controllerMut() { return ctl_; }            // test hooks only
+#ifdef PX1_WITH_POSEST
     const PosEstimator& estimator() const { return est_; }  // instrumentation only
+#endif
     const Kf3& kf() const { return kf_; }                   // instrumentation only
 
 private:
@@ -191,7 +200,9 @@ private:
 
     State  st_{};
     Output out_{};
+#ifdef PX1_WITH_POSEST
     PosEstimator est_{};
+#endif
     Kf3    kf_{};
     int    est_mode_{0};
     Controller ctl_{};

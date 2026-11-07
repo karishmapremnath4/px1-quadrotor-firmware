@@ -1,0 +1,5 @@
+firmware/kf.cpp:5:6:void px1::Axis1D::predict(float, float, float)	0	static
+firmware/kf.cpp:22:7:float px1::Axis1D::update(float, float, bool)	0	static
+firmware/kf.cpp:53:6:void px1::Kf3::reset()	20	static
+firmware/kf.cpp:59:6:void px1::Kf3::predict(const px1::Vec3&, const px1::Quat&, float)	32	static
+firmware/kf.cpp:76:6:void px1::Kf3::fuse(const px1::Vec3&, const px1::Vec3&, float, float, float)	64	static

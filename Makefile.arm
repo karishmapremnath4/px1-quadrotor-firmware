@@ -1,0 +1,69 @@
+# Cross compile PX-1 for the STM32F407VG.
+#
+# WHAT IS IN THIS BUILD
+#   Everything in firmware/ except capi.cpp, which is the host ABI shim and
+#   has no business on a microcontroller. The AHRS, the three control loops,
+#   the mixer, the fault supervisor, the A* planner, the occupancy grid and
+#   the Kalman filter all cross compile unchanged.
+#
+# WHY THESE FLAGS
+#   -fno-exceptions          nothing to unwind to; the tables cost KB of flash
+#   -fno-rtti                no dynamic_cast or typeid is used
+#   -fno-threadsafe-statics  function-local statics would pull in a guard and
+#                            a lock that cannot work here
+#   -Os                      flash and RAM are the scarce resources, not cycles
+#   -fstack-usage            emits a .su per function; that is where the stack
+#                            numbers come from
+#   --gc-sections            with -ffunction-sections, drops the unreferenced
+#   -mfpu=fpv4-sp-d16        the M4F has single-precision hardware float, and
+#                            every float in this firmware is single precision
+
+TC      := $(HOME)/toolchains/arm-gnu-toolchain-14.3.rel1-darwin-arm64-arm-none-eabi/bin
+CXX     := $(TC)/arm-none-eabi-g++
+CC      := $(TC)/arm-none-eabi-gcc
+SIZE    := $(TC)/arm-none-eabi-size
+NM      := $(TC)/arm-none-eabi-nm
+OBJCOPY := $(TC)/arm-none-eabi-objcopy
+
+BUILD   := build/arm
+TARGET  := $(BUILD)/px1
+
+ARCH    := -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard
+WARN    := -Wall -Wextra -Werror
+# -MMD -MP emits a .d per object listing the headers it included, so editing
+# a .hpp actually triggers a rebuild. Without it, a header change silently
+# relinks stale objects and the size figures describe the previous build.
+COMMON  := $(ARCH) $(WARN) -Os -ffunction-sections -fdata-sections -fstack-usage -MMD -MP
+CXXFLAGS:= $(COMMON) -std=c++17 -fno-exceptions -fno-rtti -fno-threadsafe-statics
+CFLAGS  := $(COMMON) -std=c11
+LDFLAGS := $(ARCH) -T target/stm32f407/stm32f407.ld -nostartfiles \
+           -Wl,--gc-sections -Wl,-Map=$(TARGET).map --specs=nano.specs
+
+SRCS_CXX := $(filter-out firmware/capi.cpp,$(wildcard firmware/*.cpp)) \
+            target/stm32f407/main.cpp
+SRCS_C   := target/stm32f407/startup.c
+OBJS     := $(patsubst %,$(BUILD)/%.o,$(SRCS_CXX) $(SRCS_C))
+
+all: $(TARGET).elf size
+
+$(BUILD)/%.cpp.o: %.cpp
+	@mkdir -p $(dir $@)
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+$(BUILD)/%.c.o: %.c
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+$(TARGET).elf: $(OBJS)
+	$(CXX) $(OBJS) $(LDFLAGS) -o $@
+	$(OBJCOPY) -O binary $@ $(TARGET).bin
+
+size: $(TARGET).elf
+	@$(SIZE) $(TARGET).elf
+
+clean:
+	rm -rf $(BUILD)
+
+-include $(OBJS:.o=.d)
+
+.PHONY: all size clean

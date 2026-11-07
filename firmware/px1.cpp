@@ -8,7 +8,9 @@ void FlightController::arm()
     if (out_.mode != Mode::Disarmed) return;
     if (out_.faults != kFaultNone)   return;   // never arm with a latched fault
     ctl_.reset();
+#ifdef PX1_WITH_POSEST
     est_.reset();
+#endif
     kf_.reset();
     out_.armed = true;
     out_.mode  = Mode::Takeoff;
@@ -76,6 +78,7 @@ const FlightController::Output& FlightController::tick(const SensorFrame& s)
             if (s.agl > 0.0f && s.agl < 50.0f) st_.pos.z = s.agl;
             st_.vel = Vec3{};
         }
+#ifdef PX1_WITH_POSEST
     } else if (est_mode_ == 1) {
         est_.predict(s.accel, st_.q, dt);
         if (s.pos_valid) {
@@ -91,6 +94,7 @@ const FlightController::Output& FlightController::tick(const SensorFrame& s)
             if (s.agl > 0.0f && s.agl < 50.0f) st_.pos.z = s.agl;
             st_.vel = Vec3{};
         }
+#endif
     } else if (s.pos_valid) {
         st_.pos = s.pos;
         st_.vel = s.vel;

@@ -67,11 +67,15 @@ void px1_tick(const float* in, float* out)
     out[20] = g_fc.controller().collective();        // commanded total thrust, N
     out[21] = st.pos.x; out[22] = st.pos.y; out[23] = st.pos.z;   // what the loops see
     out[24] = st.vel.x; out[25] = st.vel.y; out[26] = st.vel.z;
+#ifdef PX1_WITH_POSEST
     const px1::PosEstimator& e = g_fc.estimator();
     out[27] = e.bias().x;      out[28] = e.bias().y;      out[29] = e.bias().z;
     out[30] = e.lastInnovP().x; out[31] = e.lastInnovP().y;
     out[32] = e.lastInnovV().x; out[33] = e.lastInnovV().y;
     out[34] = e.lastCorrP().x;  out[35] = e.lastCorrP().y;
+#else
+    for (int i = 27; i <= 35; ++i) out[i] = 0.0f;
+#endif
     out[36] = g_fc.kf().lastNis();
     out[37] = static_cast<float>(g_fc.kf().rejected());
 }

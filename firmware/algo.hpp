@@ -148,7 +148,13 @@ private:
     Node          pool_[kMaxNodes];
     std::uint16_t hash_[kHashSlots];     // cell -> node+1, 0 = empty
     std::uint16_t used_{0};
-    MinHeap<kMaxNodes * 2> open_;
+    // Sized at kMaxNodes, not 2x it. The heap holds at most one entry per
+    // generated node plus re-pushes when a node's cost improves; the measured
+    // worst case (serpentine maze) generated 2,235 against a 4,096 pool. At
+    // 2x this was 64 KB - half of an STM32F407's entire SRAM - and the build
+    // did not fit. Overflow is still bounded: push() returns false and the
+    // plan reports HeapExhausted rather than corrupting memory.
+    MinHeap<kMaxNodes> open_;
 
     void  resetIndex();
     std::uint16_t find(std::uint32_t cell) const;

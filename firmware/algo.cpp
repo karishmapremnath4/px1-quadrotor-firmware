@@ -169,7 +169,7 @@ Planner::Status Planner::plan(const OccupancyGrid& g,
 
     std::uint16_t goal_node = 0xFFFF;
 
-    MinHeap<kMaxNodes*2>::Item it;
+    MinHeap<kMaxNodes>::Item it;
     while (open_.pop(it)) {
         Node& cur = pool_[it.node];
         if (cur.closed) continue;                   // stale heap entry

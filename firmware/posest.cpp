@@ -101,9 +101,12 @@ void PosEstimator::fuse(const Vec3& pos_meas, const Vec3& vel_meas,
     bias_ = bias_ - ev_body * ab;
     bias_ = bias_ * (1.0f - dt_fix_s / kTauBLeak);     // leak toward zero
     const float c = kBiasMax;
-    if (bias_.x >  c) bias_.x =  c;  if (bias_.x < -c) bias_.x = -c;
-    if (bias_.y >  c) bias_.y =  c;  if (bias_.y < -c) bias_.y = -c;
-    if (bias_.z >  c) bias_.z =  c;  if (bias_.z < -c) bias_.z = -c;
+    if (bias_.x >  c) bias_.x =  c;
+    if (bias_.x < -c) bias_.x = -c;
+    if (bias_.y >  c) bias_.y =  c;
+    if (bias_.y < -c) bias_.y = -c;
+    if (bias_.z >  c) bias_.z =  c;
+    if (bias_.z < -c) bias_.z = -c;
 
     // carry the same shift through the history so the next innovation is not
     // recomputed against an uncorrected past
