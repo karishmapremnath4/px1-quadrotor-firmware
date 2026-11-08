@@ -1,0 +1,5 @@
+[console_scripts]
+control_node = px1_ros.control_node:main
+monitor_node = px1_ros.monitor_node:main
+planner_node = px1_ros.planner_node:main
+sim_node = px1_ros.sim_node:main
