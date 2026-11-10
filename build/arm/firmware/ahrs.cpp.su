@@ -1,3 +1,0 @@
-firmware/types.hpp:29:11:float px1::Vec3::norm() const	0	static
-firmware/ahrs.cpp:4:6:px1::Vec3 px1::Quat::toEuler() const	80	static
-firmware/ahrs.cpp:20:6:void px1::Ahrs::update(const px1::SensorFrame&, float, px1::State&)	104	static

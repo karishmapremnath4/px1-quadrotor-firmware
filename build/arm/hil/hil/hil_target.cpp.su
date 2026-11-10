@@ -1,3 +1,0 @@
-hil/crc16.h:8:24:uint16_t px1_crc16(const uint8_t*, size_t)	16	static
-hil/hil_target.cpp:68:16:int hil_main()	120	static
-hil/hil_target.cpp:119:1:cpp)	16	static
