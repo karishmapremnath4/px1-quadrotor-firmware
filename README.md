@@ -42,6 +42,18 @@ saturates.
 - **ROS 2 deployment** — the same firmware wrapped as four nodes closing the
   1 kHz loop over DDS
 
+## Flight
+
+![wall avoidance](results/flight_wall.gif)
+
+The planner routes around a wall through a gap, the mixer holds attitude through
+the turn, and the position loop tracks the shortcut path. Rendered from the same
+MuJoCo model the firmware is tested against.
+
+![mission](results/mission.gif)
+
+![high fidelity render](results/hifi_hero.png)
+
 ## Measured results
 
 | Result | Figure |

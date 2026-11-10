@@ -1,8 +1,6 @@
 *.dylib
 *.o
 __pycache__/
-results/*.gif
-!results/figures.png
 build/
 ros2_ws/build/
 ros2_ws/install/
