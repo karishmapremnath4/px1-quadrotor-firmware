@@ -42,6 +42,15 @@ saturates.
 - **ROS 2 deployment** — the same firmware wrapped as four nodes closing the
   1 kHz loop over DDS
 
+## Live 3D replay
+
+**[Open the interactive replay](https://karishmapremnath4.github.io/px1-quadrotor-firmware/results/viewer.html)**
+
+Drag to orbit, scroll to zoom, press play. The planned waypoints run straight at
+the wall; the flown path curves through the 1 m gap and lands on the pad. Built
+from the logged trajectory by `sim/make_viewer.py`, self-contained in one file
+with no external requests.
+
 ## Flight
 
 ![wall avoidance](results/flight_wall.gif)
