@@ -1,8 +1,6 @@
 # PX-1 - Quadrotor Flight Controller Firmware
 
-**Folder:** `/Users/karishmapremnath/demo/drone-fw/`
-**Owner:** Karishma Premnath - MS Electrical and Computer Engineering, Northeastern
-**Started:** 2 Nov 2026
+**Author:** Karishma Premnath - MS Electrical and Computer Engineering, Northeastern University
 
 ---
 
@@ -232,7 +230,7 @@ A scan confirms no `new`, `delete`, STL container, exception, or virtual call.
 ## How to build and run
 
 ```bash
-cd /Users/karishmapremnath/demo/drone-fw
+cd px1-quadrotor-firmware
 
 # shared library for the Python harness
 c++ -std=c++17 -O2 -Wall -Wextra -Werror -fno-exceptions -fno-rtti \

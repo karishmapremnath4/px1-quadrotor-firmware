@@ -1,0 +1,86 @@
+# PX-1 — Quadrotor Flight Controller Firmware
+
+Embedded flight controller firmware in C++17, written to microcontroller
+constraints and measured against a 3D rigid-body physics model in MuJoCo.
+
+**Karishma Premnath** — MS Electrical and Computer Engineering, Northeastern University
+
+---
+
+## Scope, stated up front
+
+This is firmware validated **in simulation**. It compiles for Cortex-M4 and the
+image links and fits, but it has never been flashed and no board was built. The
+MuJoCo model is the test bench; the firmware is the deliverable. Every number
+below was measured, not estimated — `docs/RESULTS.md` gives the method for each.
+
+| | |
+|---|---|
+| Firmware | compiles, runs against the physics model, 11 defects found and fixed |
+| Cortex-M4 image | links and fits in flash |
+| Board bring-up code | written against RM0090, compiles, never executed |
+| Hardware | none built |
+
+## What it does
+
+A quadrotor has four motors and six degrees of freedom, so it is underactuated —
+it cannot translate sideways without first tilting. Position control must
+therefore command attitude, which commands body rate. That forces three nested
+loops at different rates, and a mixer that must decide what to give up when it
+saturates.
+
+- **Cascaded control** — position at 50 Hz, attitude at 250 Hz, rate at 1000 Hz,
+  all off a single time base
+- **Saturation policy** — when the exact mixer solution leaves the achievable
+  thrust range, collective thrust is surrendered first and the moments are kept,
+  because losing a moment is what makes a quadrotor flip. Measured: commanded
+  roll moment held at 0.5000 of 0.5000 under saturation.
+- **State estimation** — position/velocity Kalman filter, attitude from a
+  complementary AHRS
+- **Planning** — 26-connected A\* over an 8 KB occupancy grid, with path
+  shortcutting and collision re-verification
+- **ROS 2 deployment** — the same firmware wrapped as four nodes closing the
+  1 kHz loop over DDS
+
+## Measured results
+
+| Result | Figure |
+|---|---|
+| Control tick cost | 0.29 µs against a 1 ms budget |
+| Hover position hold | 1.85 mm → **0.61 mm** after correcting loop damping |
+| Position loop damping | measured 0.30 against 0.70 design intent, then retuned |
+| Mixer under saturation | roll moment held at 0.5000 of 0.5000 |
+| A\* on an empty map | provably optimal, 25 nodes expanded for a 25-point path |
+| Frozen SPI bus | detected in 21 ms |
+| Magnetometer frame error | 67 m course deviation, traced and fixed |
+
+Defects found by fault injection and frequency-response measurement: **11**.
+
+## Engineering constraints held throughout
+
+Built with `-std=c++17 -Wall -Wextra -Werror -fno-exceptions -fno-rtti`.
+
+- No heap — no `new`, `delete`, `malloc`, or STL containers
+- No recursion, no variable-length arrays, no virtual dispatch
+- All state sized at compile time
+- Every operation that could exceed its storage returns a status code
+
+## Layout
+
+```
+firmware/   the deliverable — control, mixer, AHRS, Kalman filter, planner
+sim/        MuJoCo test bench, frequency response, plotting
+hil/        host-target protocol over a CRC-framed link
+target/     STM32F407 board hooks (written, never executed)
+tests/      unit and integration tests
+docs/       RESULTS.md — every measurement and its method
+PROJECT.md  full design writeup and rationale
+```
+
+Build and run instructions are in [PROJECT.md](PROJECT.md).
+
+## Related work
+
+- [PPA-100 pick-and-place arm](https://karishmapremnath4.github.io) — force-controlled manipulator
+- [WTS-100 water treatment skid](https://github.com/karishmapremnath4/wts-100-water-treatment-skid) — PLC control system
+- [Portfolio](https://karishmapremnath4.github.io)
