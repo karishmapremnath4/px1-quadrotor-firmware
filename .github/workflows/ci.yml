@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  host-tests:
+    name: Unit tests (host)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build test binary
+        run: |
+          g++ -std=c++17 -O2 -Wall -Wextra -I firmware \
+            tests/test_all.cpp \
+            firmware/ahrs.cpp firmware/algo.cpp firmware/control.cpp \
+            firmware/kf.cpp firmware/mixer.cpp firmware/posest.cpp firmware/px1.cpp \
+            -o build_test_all
+
+      - name: Run tests
+        run: ./build_test_all
+
+  arm-build:
+    name: Cross compile for Cortex-M4
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install arm-none-eabi toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-none-eabi binutils-arm-none-eabi
+
+      - name: Build firmware image
+        run: make -f Makefile.arm TC=/usr/bin
+
+      - name: Report flash and RAM usage
+        run: /usr/bin/arm-none-eabi-size build/arm/px1.elf
+
+      - name: Upload image
+        uses: actions/upload-artifact@v4
+        with:
+          name: px1-cortex-m4-elf
+          path: build/arm/px1.elf
+          if-no-files-found: error
