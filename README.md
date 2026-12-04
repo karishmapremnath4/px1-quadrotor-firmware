@@ -77,6 +77,32 @@ MuJoCo model the firmware is tested against.
 
 Defects found by fault injection and frequency-response measurement: **11**.
 
+## Randomised trials
+
+Every figure above comes from one run of one scenario. That says nothing about
+whether the controller holds on a vehicle it was not tuned for, so the same
+hover is flown 500 times with the things never known exactly on a real
+aircraft drawn at random: mass to within 10 percent, VIO or optical flow for
+position, and IMU noise, 16 bit quantisation, turn on bias and up to 200 us of
+scheduler jitter.
+
+| | |
+|---|---|
+| Held within 10 cm radial | **470 of 500, 94.0 percent** |
+| Lost control | 0 of 500 |
+| Radial error, settled, median | 4.89 cm |
+| p95 | 8.89 cm |
+| p99 | 11.82 cm |
+| Worst run | 13.98 cm |
+| VIO, 270 runs | median 4.47 cm |
+| Optical flow, 230 runs | median 5.34 cm |
+
+The 6 percent that miss are the point. A controller that held every time under
+a 10 percent mass error and 5 cm of position noise would mean the trial was
+too easy, not that the controller was good.
+
+    python3 sim/montecarlo.py 500
+
 ## Engineering constraints held throughout
 
 Built with `-std=c++17 -Wall -Wextra -Werror -fno-exceptions -fno-rtti`.
