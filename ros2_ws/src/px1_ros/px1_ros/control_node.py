@@ -105,7 +105,12 @@ def main():
     rclpy.init(); n = ControlNode()
     try: rclpy.spin(n)
     except KeyboardInterrupt: pass
-    finally: n.destroy_node(); rclpy.shutdown()
+    # On Ctrl-C the launch system has already shut the context down, and a
+    # second rclpy.shutdown() raises instead of exiting quietly.
+    finally:
+        n.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
 
 
 if __name__ == "__main__":

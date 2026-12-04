@@ -87,7 +87,8 @@ def main():
     except (KeyboardInterrupt, SystemExit):
         pass
     finally:
-        rclpy.shutdown()
+        if rclpy.ok():
+            rclpy.shutdown()
 
 
 if __name__ == "__main__":
