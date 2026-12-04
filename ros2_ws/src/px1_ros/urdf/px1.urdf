@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<!-- Visual only. RViz draws TF frames as axis crosses by default, which tells
+     you where the aircraft is but not which way it is facing or how big it is.
+     This gives it a body: an X frame, four arms, four rotor discs, and a nose
+     marker so heading is readable at a glance.
+
+     Front rotors are red, rear are black, which is the convention on a real
+     airframe and is the fastest way to see yaw in a live view.
+
+     No inertial or collision elements. The physics lives in MuJoCo; this is
+     here so a human can see what the numbers mean. -->
+<robot name="px1">
+  <material name="carbon"><color rgba="0.12 0.12 0.14 1"/></material>
+  <material name="front"><color rgba="0.85 0.18 0.15 1"/></material>
+  <material name="rear"><color rgba="0.15 0.16 0.18 1"/></material>
+  <material name="disc"><color rgba="0.30 0.55 0.85 0.45"/></material>
+  <material name="nose"><color rgba="1.0 0.72 0.10 1"/></material>
+
+  <link name="base_link">
+    <visual>
+      <geometry><box size="0.09 0.09 0.045"/></geometry>
+      <material name="carbon"/>
+    </visual>
+  </link>
+
+  <link name="nose_link">
+    <visual>
+      <origin xyz="0.055 0 0"/>
+      <geometry><box size="0.04 0.02 0.012"/></geometry>
+      <material name="nose"/>
+    </visual>
+  </link>
+  <joint name="nose_joint" type="fixed">
+    <parent link="base_link"/><child link="nose_link"/>
+  </joint>
+
+  <!-- X layout: arms at 45 degrees, 0.16 m from centre. -->
+  <link name="arm_fr"><visual><origin xyz="0.057 -0.057 0" rpy="0 1.5708 -0.7854"/>
+    <geometry><cylinder radius="0.006" length="0.161"/></geometry><material name="carbon"/></visual></link>
+  <joint name="j_arm_fr" type="fixed"><parent link="base_link"/><child link="arm_fr"/></joint>
+  <link name="arm_fl"><visual><origin xyz="0.057 0.057 0" rpy="0 1.5708 0.7854"/>
+    <geometry><cylinder radius="0.006" length="0.161"/></geometry><material name="carbon"/></visual></link>
+  <joint name="j_arm_fl" type="fixed"><parent link="base_link"/><child link="arm_fl"/></joint>
+  <link name="arm_rr"><visual><origin xyz="-0.057 -0.057 0" rpy="0 1.5708 0.7854"/>
+    <geometry><cylinder radius="0.006" length="0.161"/></geometry><material name="carbon"/></visual></link>
+  <joint name="j_arm_rr" type="fixed"><parent link="base_link"/><child link="arm_rr"/></joint>
+  <link name="arm_rl"><visual><origin xyz="-0.057 0.057 0" rpy="0 1.5708 -0.7854"/>
+    <geometry><cylinder radius="0.006" length="0.161"/></geometry><material name="carbon"/></visual></link>
+  <joint name="j_arm_rl" type="fixed"><parent link="base_link"/><child link="arm_rl"/></joint>
+
+  <!-- Motors, front pair red so yaw is readable. -->
+  <link name="m_fr"><visual><origin xyz="0.113 -0.113 0.012"/>
+    <geometry><cylinder radius="0.011" length="0.030"/></geometry><material name="front"/></visual></link>
+  <joint name="j_m_fr" type="fixed"><parent link="base_link"/><child link="m_fr"/></joint>
+  <link name="m_fl"><visual><origin xyz="0.113 0.113 0.012"/>
+    <geometry><cylinder radius="0.011" length="0.030"/></geometry><material name="front"/></visual></link>
+  <joint name="j_m_fl" type="fixed"><parent link="base_link"/><child link="m_fl"/></joint>
+  <link name="m_rr"><visual><origin xyz="-0.113 -0.113 0.012"/>
+    <geometry><cylinder radius="0.011" length="0.030"/></geometry><material name="rear"/></visual></link>
+  <joint name="j_m_rr" type="fixed"><parent link="base_link"/><child link="m_rr"/></joint>
+  <link name="m_rl"><visual><origin xyz="-0.113 0.113 0.012"/>
+    <geometry><cylinder radius="0.011" length="0.030"/></geometry><material name="rear"/></visual></link>
+  <joint name="j_m_rl" type="fixed"><parent link="base_link"/><child link="m_rl"/></joint>
+
+  <!-- Rotor discs, translucent, drawn at the swept diameter. -->
+  <link name="d_fr"><visual><origin xyz="0.113 -0.113 0.030"/>
+    <geometry><cylinder radius="0.063" length="0.003"/></geometry><material name="disc"/></visual></link>
+  <joint name="j_d_fr" type="fixed"><parent link="base_link"/><child link="d_fr"/></joint>
+  <link name="d_fl"><visual><origin xyz="0.113 0.113 0.030"/>
+    <geometry><cylinder radius="0.063" length="0.003"/></geometry><material name="disc"/></visual></link>
+  <joint name="j_d_fl" type="fixed"><parent link="base_link"/><child link="d_fl"/></joint>
+  <link name="d_rr"><visual><origin xyz="-0.113 -0.113 0.030"/>
+    <geometry><cylinder radius="0.063" length="0.003"/></geometry><material name="disc"/></visual></link>
+  <joint name="j_d_rr" type="fixed"><parent link="base_link"/><child link="d_rr"/></joint>
+  <link name="d_rl"><visual><origin xyz="-0.113 0.113 0.030"/>
+    <geometry><cylinder radius="0.063" length="0.003"/></geometry><material name="disc"/></visual></link>
+  <joint name="j_d_rl" type="fixed"><parent link="base_link"/><child link="d_rl"/></joint>
+</robot>

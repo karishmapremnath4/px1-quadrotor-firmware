@@ -30,7 +30,11 @@ class SimNode(Node):
         if not os.path.isabs(path):
             path = os.path.join(ROOT, path)
         if not os.path.exists(path):
-            raise FileNotFoundError(f"model not found: {path}")
+            raise FileNotFoundError(
+                f"model not found: {path}\n"
+                f"  PX1_ROOT is {ROOT}. If that is not the project root, the\n"
+                f"  workspace environment has not been sourced:\n"
+                f"      cd ros2_ws && source env.sh")
         self.m = mujoco.MjModel.from_xml_path(path)
         self.d = mujoco.MjData(self.m)
         self.d.qpos[2] = 0.12

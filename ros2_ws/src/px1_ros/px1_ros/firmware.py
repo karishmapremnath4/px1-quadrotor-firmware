@@ -6,8 +6,19 @@ exists, which is the point - a node is a transport, not a rewrite.
 """
 import ctypes, os
 
+# PX1_ROOT is set by env.sh. The fallback walks up from this file, which is
+# correct when running from the source tree and wrong once colcon has installed
+# the package, because install/px1_ros is four levels from nothing useful.
+# Rather than fail later with a confusing path, check here and say what to do.
 ROOT = os.environ.get("PX1_ROOT",
     os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "..")))
+if not os.path.isdir(os.path.join(ROOT, "firmware")):
+    raise RuntimeError(
+        f"PX1_ROOT does not look like the project root: {ROOT}\n"
+        f"  Source the workspace environment first:\n"
+        f"      cd ros2_ws && source env.sh\n"
+        f"  or set it explicitly:\n"
+        f"      export PX1_ROOT=/path/to/px1-quadrotor-firmware")
 LIB = os.path.join(ROOT, "firmware", "libpx1.dylib")
 
 MODE = {0: "DISARMED", 1: "TAKEOFF", 2: "HOVER", 3: "MISSION", 4: "LAND", 5: "FAILSAFE"}

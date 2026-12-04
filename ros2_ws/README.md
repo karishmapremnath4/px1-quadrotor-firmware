@@ -26,6 +26,24 @@ colcon build                       # NOT --symlink-install, see below
 ros2 launch px1_ros flight.launch.py
 ```
 
+### Watching it fly
+
+```bash
+ros2 launch px1_ros flight.launch.py rviz:=true
+```
+
+That opens rviz2 on a saved config with nothing to set up by hand: the
+airframe, the planned path, the occupancy grid, an odometry trail and the
+rangefinder cone, with the fixed frame already set to `world`.
+
+The airframe comes from `urdf/px1.urdf`, which is visual only and carries no
+inertial or collision data; the physics stays in MuJoCo. Front rotors are red
+and rear are black, which is the convention on a real airframe and is the
+quickest way to read yaw in a live view.
+
+`source env.sh` is not optional. It sets `PX1_ROOT`, and without it the nodes
+resolve paths against the install tree and stop with a message saying so.
+
 ## Measured
 
 Twenty seconds with all four nodes up:
