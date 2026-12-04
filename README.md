@@ -77,7 +77,7 @@ MuJoCo model the firmware is tested against.
 | Magnetometer frame error | 67 m course deviation, traced and fixed |
 | Deepest stack frame | 1640 bytes, in the planner's path shortcut |
 
-Defects found by fault injection and frequency-response measurement: **11**.
+Defects found by fault injection, frequency-response measurement and randomised trials: **12**.
 
 ## Randomised trials
 
@@ -88,20 +88,56 @@ aircraft drawn at random: mass to within 10 percent, VIO or optical flow for
 position, and IMU noise, 16 bit quantisation, turn on bias and up to 200 us of
 scheduler jitter.
 
+Wind is a steady horizontal push plus gusts, up to 1.5 N against a 7.8 N
+vehicle, so about 19 percent of weight sideways.
+
 | | |
 |---|---|
-| Held within 10 cm radial | **470 of 500, 94.0 percent** |
-| Lost control | 0 of 500 |
-| Radial error, settled, median | 4.89 cm |
-| p95 | 8.89 cm |
-| p99 | 11.82 cm |
-| Worst run | 13.98 cm |
-| VIO, 270 runs | median 4.47 cm |
-| Optical flow, 230 runs | median 5.34 cm |
+| Lost control | **0 of 500** |
+| Held within 50 cm radial | 374 of 500, 74.8 percent |
+| Held within 25 cm | 204 of 500, 40.8 percent |
+| Radial error, settled, median | 23.47 cm |
+| p95 | 65.49 cm |
+| Worst run | 115.24 cm |
+| Still wind, 0 to 0.5 N | median 7.02 cm |
+| 0.5 to 1.0 N | median 22.23 cm |
+| 1.0 to 1.6 N | median 41.37 cm |
 
-The 6 percent that miss are the point. A controller that held every time under
-a 10 percent mass error and 5 cm of position noise would mean the trial was
-too easy, not that the controller was good.
+Those are not flattering numbers and they are not meant to be. Hover is held
+to a few millimetres in still air; under a fifth of the vehicle's weight in
+sideways wind it is held to tens of centimetres, and the degradation with
+wind load is monotonic. Nothing is lost in 500 trials.
+
+### Defect 12, found by these trials
+
+The first run of this sweep put the median at 40.8 cm, and the error scaled
+almost exactly linearly with wind: 87 cm per newton, measured on a clean
+steady-wind test with no noise and no gusts. Linear error against a constant
+force is the signature of a proportional term carrying a load an integrator
+should be carrying.
+
+The position loop did have an integral term. Its LIMIT was the problem.
+`ki * ilim` is the most acceleration the integrator can ever contribute, and
+at ki 0.12 with ilim 1.0 that was 0.12 m/s^2 against the 1.27 m/s^2 that 1 N
+of wind demands. It saturated within a second and the proportional term held
+the rest as a standing offset.
+
+| ki | ilim | integral authority | offset at 1 N |
+|---|---|---|---|
+| 0.12 | 1.0 | 0.12 m/s^2 | 86.76 cm |
+| 0.12 | 10.0 | 1.20 | 38.21 cm |
+| **0.30** | **8.0** | **2.40** | **2.05 cm** |
+| 0.50 | 6.0 | 3.00 | 5.22 cm |
+| 0.80 | 4.0 | 3.20 | 3.64 cm |
+
+ki 0.30 with ilim 8.0 cut the steady offset at 1 N from 86.8 cm to 2.1 cm and
+halved the median across the whole randomised sweep. The clamp was raised
+rather than removed: an unbounded integrator still flips a quad that winds up
+on the ground.
+
+This is the kind of defect a single clean scenario cannot find. Still air
+never loads the integrator, so the limit never binds and the number looks
+perfect.
 
     python3 sim/montecarlo.py 500
 

@@ -14,6 +14,9 @@ WHY THIS EXISTS
     IMU             noise, 16 bit quantisation, turn on bias, and scheduler
                     jitter up to 200 us
     start point     up to 15 cm off the setpoint in each axis
+    wind            a steady horizontal push plus gusts, up to 1.5 N against
+                    a 7.8 N vehicle, so about 19 percent of weight sideways,
+                    which needs roughly 11 degrees of lean to hold against
 
   The result is a distribution rather than a number, and the number worth
   quoting is a percentile, not a best case.
@@ -24,6 +27,7 @@ import ctypes
 import os
 import sys
 
+import mujoco
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -58,6 +62,15 @@ def trial(seed):
     s.d.qpos[0] = float(rng.uniform(-0.15, 0.15))
     s.d.qpos[1] = float(rng.uniform(-0.15, 0.15))
 
+    # Wind, as a force on the airframe. A steady component with gusts on
+    # top, because a controller that rejects a constant push may still be
+    # thrown by the change.
+    body = mujoco.mj_name2id(s.m, mujoco.mjtObj.mjOBJ_BODY, "frame")
+    heading = float(rng.uniform(0.0, 2.0 * np.pi))
+    steady = float(rng.uniform(0.0, 1.0))
+    gust_amp = float(rng.uniform(0.0, 0.5))
+    gust_hz = float(rng.uniform(0.2, 1.5))
+
     s.tick(**kw)
     lib.px1_waypoint(F(TARGET[0]), F(TARGET[1]), F(TARGET[2]), F(0))
     lib.px1_arm()
@@ -66,11 +79,15 @@ def trial(seed):
     n = int(SECS * 1000)
     start = int(SETTLE_FROM * 1000)
     for k in range(n):
+        f = steady + gust_amp * np.sin(2.0 * np.pi * gust_hz * s.t)
+        s.d.xfrc_applied[body, 0] = f * np.cos(heading)
+        s.d.xfrc_applied[body, 1] = f * np.sin(heading)
         s.tick(**kw)
         if k >= start:
             err.append(np.linalg.norm(s.pos - TARGET))
     e = np.array(err)
     return dict(seed=seed, mass=mass_scale, preset=preset,
+                wind_n=steady + gust_amp,
                 rms_cm=float(np.sqrt((e ** 2).mean()) * 100.0),
                 max_cm=float(e.max() * 100.0),
                 lost=bool(not np.isfinite(e).all() or e.max() > 2.0))
@@ -89,9 +106,9 @@ def main():
     lost = sum(r["lost"] for r in out)
     held = int((mx <= PASS_CM).sum())
 
-    print(f"\n{runs} randomised hover trials, "
-          f"mass +-10%, VIO or optical flow, IMU noise, quantisation, "
-          f"bias and up to 200 us of jitter\n")
+    print(f"\n{runs} randomised hover trials: mass +-10%, VIO or optical "
+          f"flow, IMU noise, quantisation, bias, up to 200 us of jitter, "
+          f"and wind to 1.5 N\n")
     print(f"  held within {PASS_CM:.0f} cm      {held}/{runs}  "
           f"({100.0*held/runs:.1f}%)")
     print(f"  lost control            {lost}/{runs}\n")
@@ -103,6 +120,16 @@ def main():
     for p in (50, 90, 95, 99):
         print(f"    p{p:<3d} {np.percentile(mx, p):7.2f} cm")
     print(f"    worst {mx.max():6.2f} cm\n")
+
+    wind = np.array([r["wind_n"] for r in out])
+    print(f"  by wind load")
+    for lo, hi in ((0.0, 0.5), (0.5, 1.0), (1.0, 1.6)):
+        sel = (wind >= lo) & (wind < hi)
+        if sel.any():
+            print(f"    {lo:.1f} to {hi:.1f} N  {sel.sum():3d} runs, "
+                  f"median {np.median(rms[sel]):5.2f} cm, "
+                  f"worst {rms[sel].max():5.2f} cm")
+    print()
 
     for name in ("vio", "optical_flow"):
         sel = [r for r in out if r["preset"] == name]

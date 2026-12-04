@@ -34,8 +34,21 @@ Controller::Controller()
     // command 2.6 deg of tilt and lost position in a 1.0 N wind (13% of weight).
     // The tilt limit allows 4.2 m/s^2, so 0.45 wasted ~7x of the available
     // authority. Raised to 4.0 m/s^2; the tilt clamp is now the binding limit.
-    pos_x_ (1.3f, 0.12f, 0.0f, 1.0f, 4.0f),
-    pos_y_ (1.3f, 0.12f, 0.0f, 1.0f, 4.0f),
+    //
+    // The integral LIMIT was the next thing in the way, and randomised trials
+    // with wind are what found it. ki * ilim is the most acceleration the
+    // integrator can ever contribute: at ki 0.12 and ilim 1.0 that was
+    // 0.12 m/s^2, while 1 N of wind on this 0.79 kg airframe needs 1.27. The
+    // integrator saturated within a second and the proportional term held the
+    // rest as a standing offset, 87 cm per newton, rising linearly with wind
+    // because that is what a P term does against a constant force.
+    //
+    // ki 0.30 with ilim 8.0 gives 2.4 m/s^2 of integral authority, enough for
+    // 1.9 N. Steady offset at 1 N falls from 86.8 cm to 2.1 cm. The clamp is
+    // kept rather than removed: an integrator with no bound still flips a quad
+    // that winds up on the ground.
+    pos_x_ (1.3f, 0.30f, 0.0f, 8.0f, 4.0f),
+    pos_y_ (1.3f, 0.30f, 0.0f, 8.0f, 4.0f),
     pos_z_ (5.0f, 2.00f, 0.0f, 3.0f, 9.00f)
 {}
 
