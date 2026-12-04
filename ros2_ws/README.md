@@ -64,6 +64,17 @@ second across five topics, no dropouts.
 
 ### A flown mission
 
+![ROS 2 flight](../results/ros2_flight.gif)
+
+Ten seconds of the system running. Every pose in that animation arrived on
+`/odom` over DDS; `record_video.py` replays them through the detailed airframe
+and writes the clip.
+
+```bash
+python record_video.py     # results/ros2_flight.mp4 and .gif
+```
+
+
 `record_flight.py` subscribes to `/map`, `/planned_path` and `/odom` and plots
 what it receives. Nothing is replayed or reconstructed; every point on the
 plot arrived over DDS.

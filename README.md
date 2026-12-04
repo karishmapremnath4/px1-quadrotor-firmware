@@ -16,7 +16,7 @@ below was measured, not estimated — `docs/RESULTS.md` gives the method for eac
 
 | | |
 |---|---|
-| Firmware | compiles, runs against the physics model, 11 defects found and fixed |
+| Firmware | compiles, runs against the physics model, 12 defects found and fixed |
 | Cortex-M4 image | links and fits in flash |
 | HIL link and target loop | **exercised over a loopback, 12000 frames, 0 faults** |
 | Board bring-up code | written against RM0090, compiles, never executed |
@@ -94,14 +94,24 @@ vehicle, so about 19 percent of weight sideways.
 | | |
 |---|---|
 | Lost control | **0 of 500** |
-| Held within 50 cm radial | 374 of 500, 74.8 percent |
-| Held within 25 cm | 204 of 500, 40.8 percent |
-| Radial error, settled, median | 23.47 cm |
-| p95 | 65.49 cm |
-| Worst run | 115.24 cm |
-| Still wind, 0 to 0.5 N | median 7.02 cm |
-| 0.5 to 1.0 N | median 22.23 cm |
-| 1.0 to 1.6 N | median 41.37 cm |
+| Never left 50 cm radial | 386 of 500, 77.2 percent |
+| Never left 25 cm | 212 of 500, 42.4 percent |
+| Never left 10 cm | 78 of 500, 15.6 percent |
+| Radial error, settled, median | 21.47 cm |
+| p90 | 57.99 cm |
+| p95 | 67.32 cm |
+| p99 | 78.52 cm |
+| Worst run | 107.60 cm |
+| Still wind, 0 to 0.5 N | 116 runs, median 8.01 cm |
+| 0.5 to 1.0 N | 251 runs, median 21.48 cm |
+| 1.0 to 1.6 N | 133 runs, median 36.52 cm |
+| VIO position | 270 runs, median 20.22 cm |
+| Optical flow | 230 runs, median 22.70 cm |
+
+The "never left" rows threshold each run's *worst instant*; the percentile
+rows are the RMS over each run's settled window. Reproduce with
+`python3 sim/montecarlo.py 500`; the seed is not fixed, so figures move by a
+centimetre or two between runs.
 
 Those are not flattering numbers and they are not meant to be. Hover is held
 to a few millimetres in still air; under a fifth of the vehicle's weight in
@@ -164,6 +174,37 @@ Anything that breaks only on the board is the hardware or the four hooks in
 The cycle counts it reports on loopback are host nanoseconds, not chip cycles,
 and the script says so rather than quietly printing a number that looks like a
 measurement. Only `board_stm32f407.c` changes when a board arrives.
+
+## ROS 2
+
+![ROS 2 flight](results/ros2_flight.gif)
+
+Ten seconds of the real system: four ROS 2 Jazzy nodes over Cyclone DDS, every
+pose in that animation received on `/odom`. The aircraft takes off, threads the
+1 m gap in the wall, and holds the goal. Nothing is keyframed.
+
+```bash
+cd ros2_ws && source env.sh && colcon build
+ros2 launch px1_ros flight.launch.py rviz:=true   # watch it live
+python record_flight.py                           # or just plot it
+```
+
+| | |
+|---|---|
+| Distro, middleware | ROS 2 Jazzy, `rmw_cyclonedds_cpp` |
+| Nodes | 4 separate processes: sim, planner, control, monitor |
+| Sensor topic rate | about 990 Hz, roughly 5,000 messages per second over DDS |
+| Plan | 3,500 occupied cells, 424 nodes expanded of 1,131, 4 waypoints, 7.40 m |
+| Flown | goal held at (+3.09, +3.20, 1.15) against a (+3.12, +3.12, 1.12) waypoint |
+| Altitude | settles 5 mm under the commanded 1.12 m |
+| Hover thrust | 1.947 N per rotor against a 7.79 N airframe |
+
+![planned against flown](results/ros2_flight.png)
+
+The firmware carries no ROS dependency. The nodes load `libpx1.dylib` through
+the plain C interface that already existed, which is why the same source still
+cross-compiles to a Cortex-M4 where no ROS exists. `ros2_ws/README.md` covers
+the four bugs that running it as a stranger would surfaced.
 
 ## Engineering constraints held throughout
 
