@@ -18,6 +18,7 @@ below was measured, not estimated — `docs/RESULTS.md` gives the method for eac
 |---|---|
 | Firmware | compiles, runs against the physics model, 11 defects found and fixed |
 | Cortex-M4 image | links and fits in flash |
+| HIL link and target loop | **exercised over a loopback, 12000 frames, 0 faults** |
 | Board bring-up code | written against RM0090, compiles, never executed |
 | Hardware | none built |
 
@@ -103,6 +104,30 @@ a 10 percent mass error and 5 cm of position noise would mean the trial was
 too easy, not that the controller was good.
 
     python3 sim/montecarlo.py 500
+
+## Hardware in the loop, without hardware
+
+`hil_target.cpp` is the loop that will run on the dev board: it waits on a
+framed request, ticks the firmware, and frames a reply. `hil_posix.cpp`
+implements the same four porting hooks on pipes instead of a UART, so the
+identical target side code can be flown as a subprocess with MuJoCo on the
+other end of the link.
+
+That is worth doing before a board exists, because it separates two kinds of
+bug. Anything that breaks here is the protocol, the framing or the firmware.
+Anything that breaks only on the board is the hardware or the four hooks in
+`board_stm32f407.c`.
+
+    python3 hil/run_hil.py --secs 12
+
+      link: loopback subprocess
+      flew 12.0 s, 12000 frames, faults = 0
+      altitude settled 1.1989 m  +-1.82 mm
+      horizontal drift 4.3 mm
+
+The cycle counts it reports on loopback are host nanoseconds, not chip cycles,
+and the script says so rather than quietly printing a number that looks like a
+measurement. Only `board_stm32f407.c` changes when a board arrives.
 
 ## Engineering constraints held throughout
 

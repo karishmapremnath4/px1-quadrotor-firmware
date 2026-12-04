@@ -24,6 +24,15 @@ jobs:
       - name: Run tests
         run: ./build_test_all
 
+      - name: Build the hardware-in-the-loop target against the POSIX hooks
+        run: |
+          mkdir -p build
+          g++ -std=c++17 -O2 -Wall -Wextra -I firmware -I hil \
+            firmware/ahrs.cpp firmware/algo.cpp firmware/control.cpp \
+            firmware/kf.cpp firmware/mixer.cpp firmware/posest.cpp \
+            firmware/px1.cpp hil/hil_target.cpp hil/hil_posix.cpp \
+            -o build/hil_loopback
+
   arm-build:
     name: Cross compile for Cortex-M4
     runs-on: ubuntu-latest
