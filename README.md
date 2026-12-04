@@ -7,6 +7,18 @@ constraints and measured against a 3D rigid-body physics model in MuJoCo.
 
 ---
 
+### ▶ [Open the live 3D flight replay](https://karishmapremnath4.github.io/px1-quadrotor-firmware/results/viewer.html)
+
+A real ROS 2 flight, rendered in WebGL in your browser. Nothing to install.
+Drag to orbit, scroll to zoom, press play. Every position and attitude in it
+arrived on `/odom` over DDS during an actual run and was written to
+`results/flight.json`; the attitude is measured, not reconstructed from the
+path.
+
+[![live 3D replay](results/ros2_flight.gif)](https://karishmapremnath4.github.io/px1-quadrotor-firmware/results/viewer.html)
+
+---
+
 ## Scope, stated up front
 
 This is firmware validated **in simulation**. It compiles for Cortex-M4 and the
@@ -42,20 +54,6 @@ saturates.
   shortcutting and collision re-verification
 - **ROS 2 deployment** — the same firmware wrapped as four nodes closing the
   1 kHz loop over DDS
-
-## Live 3D replay
-
-**[Open the interactive replay](https://karishmapremnath4.github.io/px1-quadrotor-firmware/results/viewer.html)**
-
-A WebGL view of a real ROS 2 flight. Drag to orbit, scroll to zoom, press play.
-Every position and attitude in it was received on `/odom` over DDS and written
-to `results/flight.json`; the attitude is measured, not reconstructed from the
-path. The walls are drawn translucent so nothing hides behind them, and the
-aircraft is drawn twice its real size because 23 cm in a nine metre scene is
-about ten pixels.
-
-Rebuild it from a fresh flight with `python record_video.py` in `ros2_ws`,
-then `python3 sim/make_flight_json.py`.
 
 ## Flight
 
