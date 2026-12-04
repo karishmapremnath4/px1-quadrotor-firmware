@@ -44,7 +44,7 @@ SRCS_CXX := $(filter-out firmware/capi.cpp,$(wildcard firmware/*.cpp)) \
 SRCS_C   := target/stm32f407/startup.c
 OBJS     := $(patsubst %,$(BUILD)/%.o,$(SRCS_CXX) $(SRCS_C))
 
-all: $(TARGET).elf size
+all: $(TARGET).elf size stack
 
 # ---- hardware-in-the-loop image ----
 # Same firmware, but the target loop is hil_target.cpp (framed link to the
@@ -90,3 +90,21 @@ clean:
 -include $(OBJS:.o=.d) $(HIL_OBJS:.o=.d)
 
 .PHONY: all hil size clean
+
+# Worst case stack, from the .su files -Ofstack-usage already emits.
+#
+# A Cortex-M4 has one stack and no MMU, so an overflow does not fault: it
+# quietly writes over whatever sits below, and the symptom appears somewhere
+# unrelated hours later. The only defence is knowing the number, so it is
+# printed on every build rather than checked once.
+#
+# These are per frame figures, not a call depth sum. A true worst case needs
+# the call graph; this is the floor, and the deepest frames are where to look
+# first if the margin ever gets thin.
+.PHONY: stack
+stack:
+	@echo ""
+	@echo "  stack, deepest frames"
+	@cat $(BUILD)/*/*.su 2>/dev/null | awk -F'\t' '$$2+0>0 {printf "  %8d bytes  %s\n", $$2, $$1}' \
+	  | sort -rn | head -6
+	@cat $(BUILD)/*/*.su 2>/dev/null | awk -F'\t' '{t+=$$2} END {printf "\n  %8d bytes  sum of all frames (not a call depth)\n", t}'

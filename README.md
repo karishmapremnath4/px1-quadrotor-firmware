@@ -74,6 +74,7 @@ MuJoCo model the firmware is tested against.
 | A\* on an empty map | provably optimal, 25 nodes expanded for a 25-point path |
 | Frozen SPI bus | detected in 21 ms |
 | Magnetometer frame error | 67 m course deviation, traced and fixed |
+| Deepest stack frame | 1640 bytes, in the planner's path shortcut |
 
 Defects found by fault injection and frequency-response measurement: **11**.
 
