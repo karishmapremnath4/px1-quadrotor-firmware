@@ -14,7 +14,11 @@ acceleration. The page says so, because a reconstructed attitude is not a
 measured one.
 
 Reads   results/wall_traj.npy, results/wall_plan.npy, results/tick_us.npy
-Writes  results/viewer.html
+Writes  results/viewer_ortho.html
+
+Superseded by results/viewer.html, which is a real WebGL view built by
+sim/make_flight_json.py plus a hand-written three.js page. This one is kept
+because it needs nothing but a browser and no external script.
 """
 import json
 import os
@@ -111,7 +115,7 @@ def main():
     }
 
     html = TEMPLATE.replace("__DATA__", json.dumps(data, separators=(",", ":")))
-    out = os.path.join(RESULTS, "viewer.html")
+    out = os.path.join(RESULTS, "viewer_ortho.html")
     with open(out, "w") as f:
         f.write(html)
     print(f"  wrote {out}  ({os.path.getsize(out)/1e3:.0f} kB)")

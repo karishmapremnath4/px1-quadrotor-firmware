@@ -47,10 +47,15 @@ saturates.
 
 **[Open the interactive replay](https://karishmapremnath4.github.io/px1-quadrotor-firmware/results/viewer.html)**
 
-Drag to orbit, scroll to zoom, press play. The planned waypoints run straight at
-the wall; the flown path curves through the 1 m gap and lands on the pad. Built
-from the logged trajectory by `sim/make_viewer.py`, self-contained in one file
-with no external requests.
+A WebGL view of a real ROS 2 flight. Drag to orbit, scroll to zoom, press play.
+Every position and attitude in it was received on `/odom` over DDS and written
+to `results/flight.json`; the attitude is measured, not reconstructed from the
+path. The walls are drawn translucent so nothing hides behind them, and the
+aircraft is drawn twice its real size because 23 cm in a nine metre scene is
+about ten pixels.
+
+Rebuild it from a fresh flight with `python record_video.py` in `ros2_ws`,
+then `python3 sim/make_flight_json.py`.
 
 ## Flight
 
