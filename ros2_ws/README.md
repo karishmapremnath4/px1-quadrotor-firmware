@@ -46,6 +46,8 @@ resolve paths against the install tree and stop with a message saying so.
 
 ## Measured
 
+### Throughput
+
 Twenty seconds with all four nodes up:
 
 | topic | messages | rate |
@@ -57,9 +59,36 @@ Twenty seconds with all four nodes up:
 | `rotor_thrust` | 19,786 | 988.3 Hz |
 | `flight_state` | 40 | 2.0 Hz |
 
-Final odometry `(0.000, 0.000, 1.200) m`, rotor thrust 1.947 N each,
-state `HOVER faults=-`. A 1 kHz control loop closed through DDS pub/sub,
-roughly 5,000 messages per second across five topics, no dropouts.
+A 1 kHz control loop closed through DDS pub/sub, roughly 5,000 messages per
+second across five topics, no dropouts.
+
+### A flown mission
+
+`record_flight.py` subscribes to `/map`, `/planned_path` and `/odom` and plots
+what it receives. Nothing is replayed or reconstructed; every point on the
+plot arrived over DDS.
+
+```bash
+source env.sh
+ros2 launch px1_ros flight.launch.py &
+python record_flight.py            # writes results/ros2_flight.png
+```
+
+![flown mission](../results/ros2_flight.png)
+
+One run, 25 s, 25,003 odometry samples:
+
+| | |
+|---|---|
+| plan | 4 waypoints, 7.40 m, 424 nodes expanded of 1,131 generated |
+| map | 3,500 occupied cells |
+| start | `(-3.00, -1.00)`, on the ground |
+| goal reached | `(+3.11, +3.21, 1.15)` against a `(+3.12, +3.12, 1.12)` waypoint |
+| altitude hold | settles on the commanded 1.12 m, 5 mm steady-state error |
+| hover thrust | 1.947 N per rotor, 7.79 N total against a 7.79 N airframe |
+
+The aircraft takes off, turns through the 1 m gap in the wall, and holds the
+goal. States progress `TAKEOFF -> HOVER -> MISSION -> HOVER`, no faults.
 
 ## Three things that bite on macOS
 
@@ -81,8 +110,33 @@ That is why `px1_monitor` exists: it subscribes to every topic and reports
 counts and rates directly, which proves the data flow without depending on a
 tool that is broken on this platform.
 
+## Four bugs this found
+
+Wrapping the firmware in ROS 2 and then running it the way a stranger would
+surfaced four defects that the single-process harness could not have shown.
+
+**1. QoS mismatch, silent.** `px1_sim` publishes sensor data BEST_EFFORT. A
+RELIABLE subscriber is incompatible with that, and DDS does not say so: it
+simply delivers nothing. The rviz config and the recorder both asked for
+RELIABLE and both received zero messages while every node logged normally.
+
+**2. The physics spawn sat inside the wall.** `sim_node` set only `qpos[2]`,
+leaving the airframe at `x = y = 0` - inside `wall_a`, which spans
+x in [-0.25, 0.25] and y in [-6.0, 0.5]. Contact pinned it to the floor no
+matter how hard the rotors pushed, and the firmware, which was working
+correctly, logged a sane `TAKEOFF` the whole time. The spawn is now a
+parameter the launch file ties to the planner's start, and `sim_node` warns if
+the spawn is in contact with the scene.
+
+**3. `env.sh` was bash-only.** macOS defaults to zsh, where
+`${BASH_SOURCE[0]}` is empty and sourcing the script fails on a path that does
+not exist. It now detects the shell.
+
+**4. The recorder's time axis was a sample index.** It divided by an assumed
+50 Hz while `/odom` runs at the physics rate, so the x axis read 20x long.
+
 ## Honest scope
 
 This is ROS 2 wrapping existing firmware, developed on macOS via RoboStack.
 The concepts, code and CLI are the same as a Linux install, but it has not
-been run on Ubuntu, and `rviz2` has not been exercised.
+been run on Ubuntu.

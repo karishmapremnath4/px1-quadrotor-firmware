@@ -22,6 +22,10 @@ class SimNode(Node):
         super().__init__("px1_sim")
         self.declare_parameter("model", os.path.join(ROOT, "sim", "quadrotor.xml"))
         self.declare_parameter("rate_hz", 1000.0)
+        # Spawn clear of any obstacle in the model. The wall model puts a box
+        # across the origin, so a drone left at (0, 0) starts inside it and is
+        # pinned by contact no matter how hard the rotors push.
+        self.declare_parameter("spawn", [-3.0, -1.0, 0.12])
 
         # A launch file naturally writes a project-relative path, but a node's
         # working directory is wherever ros2 was invoked. Resolve against the
@@ -37,8 +41,13 @@ class SimNode(Node):
                 f"      cd ros2_ws && source env.sh")
         self.m = mujoco.MjModel.from_xml_path(path)
         self.d = mujoco.MjData(self.m)
-        self.d.qpos[2] = 0.12
+        spawn = list(self.get_parameter("spawn").value)
+        self.d.qpos[0:3] = spawn
         mujoco.mj_forward(self.m, self.d)
+        if self.d.ncon:
+            self.get_logger().warn(
+                f"spawn {spawn} is in contact with the scene "
+                f"({self.d.ncon} contacts) - the aircraft may not be able to lift")
         self.adr = {mujoco.mj_id2name(self.m, mujoco.mjtObj.mjOBJ_SENSOR, i):
                     (self.m.sensor_adr[i], self.m.sensor_dim[i])
                     for i in range(self.m.nsensor)}

@@ -40,7 +40,7 @@ Visualization Manager:
         Value: /odom
         Depth: 50
         Durability Policy: Volatile
-        Reliability Policy: Reliable
+        Reliability Policy: Best Effort
       Keep: 120
       Position Tolerance: 0.05
       Angle Tolerance: 0.05
@@ -73,7 +73,7 @@ Visualization Manager:
         Value: /rangefinder
         Depth: 10
         Durability Policy: Volatile
-        Reliability Policy: Reliable
+        Reliability Policy: Best Effort
       Color: 255; 90; 60
       Alpha: 0.35
       Buffer Length: 1

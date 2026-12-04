@@ -26,6 +26,10 @@ def generate_launch_description():
     wall = LaunchConfiguration("wall")
     model = LaunchConfiguration("model")
     rviz = LaunchConfiguration("rviz")
+    # The planner's first waypoint and the physics spawn have to agree, or the
+    # aircraft starts somewhere the path does not begin - and, with the wall
+    # model, possibly inside the wall.
+    START = [-3.0, -1.0, 1.2]
     with open(URDF) as f:
         urdf = f.read()
     return LaunchDescription([
@@ -36,9 +40,11 @@ def generate_launch_description():
         DeclareLaunchArgument("model", default_value="sim/quadrotor_wall.xml",
                               description="MJCF model, relative to the project root"),
         Node(package="px1_ros", executable="sim_node", name="px1_sim",
-             output="screen", parameters=[{"model": model}]),
+             output="screen",
+             parameters=[{"model": model,
+                          "spawn": [START[0], START[1], 0.12]}]),
         Node(package="px1_ros", executable="planner_node", name="px1_planner",
-             output="screen", parameters=[{"wall": wall}]),
+             output="screen", parameters=[{"wall": wall, "start": START}]),
         Node(package="px1_ros", executable="control_node", name="px1_control",
              output="screen"),
         # Publishes the visual URDF so rviz2 draws an airframe rather than a
